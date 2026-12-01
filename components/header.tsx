@@ -2,10 +2,12 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Menu, Phone, Mail, MapPin, ChevronDown, Star } from "lucide-react"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -72,6 +74,15 @@ export function Header() {
                 <span>063 397 7498</span>
               </a>
               <a
+                href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-1.5 text-cream/90 hover:text-gold transition-colors"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5 text-gold" />
+                <span>WhatsApp us</span>
+              </a>
+              <a
                 href="mailto:info@timberstudio.co.za"
                 className="hidden md:flex items-center space-x-1.5 text-cream/90 hover:text-gold transition-colors"
               >
@@ -99,12 +110,7 @@ export function Header() {
           {/* Logo - Optimized for mobile */}
           <div className="flex items-center min-w-0 flex-1">
             <Link href="/" className="flex items-center space-x-2 min-w-0">
-              <div className="h-8 w-8 sm:h-10 sm:w-10 rounded bg-charcoal flex items-center justify-center flex-shrink-0 ring-1 ring-amber-600/40">
-                <span className="font-serif font-bold text-sm sm:text-base">
-                  <span className="text-amber-500">T</span>
-                  <span className="text-gold">S</span>
-                </span>
-              </div>
+              <Image src="/timber-studio-logo-160.png" alt="The Timber Studio logo" width={40} height={40} className="h-8 w-8 sm:h-10 sm:w-10 rounded flex-shrink-0 object-contain" />
               <div className="min-w-0 flex-1">
                 <div className="font-serif font-bold text-base sm:text-lg text-slate-900 truncate">The Timber Studio</div>
                 <div className="text-xs text-slate-600 hidden sm:block tracking-wide">Design · Craft · Build</div>
@@ -215,12 +221,7 @@ export function Header() {
                   {/* Header */}
                   <div className="flex items-center justify-between p-4 sm:p-6 border-b bg-slate-50">
                     <Link href="/" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
-                      <div className="h-8 w-8 rounded bg-charcoal flex items-center justify-center ring-1 ring-amber-600/40">
-                        <span className="font-serif font-bold text-sm">
-                          <span className="text-amber-500">T</span>
-                          <span className="text-gold">S</span>
-                        </span>
-                      </div>
+                      <Image src="/timber-studio-logo-160.png" alt="The Timber Studio logo" width={40} height={40} className="h-8 w-8 rounded flex-shrink-0 object-contain" />
                       <div>
                         <div className="font-serif font-bold text-base text-slate-900">The Timber Studio</div>
                         <div className="text-xs text-slate-600 tracking-wide">Design · Craft · Build</div>

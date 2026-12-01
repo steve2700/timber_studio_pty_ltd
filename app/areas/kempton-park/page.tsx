@@ -113,7 +113,7 @@ export default function KemptonParkPage() {
 
             <div className="relative">
               <Image
-                src="/timber-studio-bespoke-joinery-johannesburg.png"
+                src="/timber-studio-bespoke-joinery-johannesburg.webp"
                 alt="Best Carpenter Kempton Park - Expert Joinery & Kitchen Renovation near OR Tambo"
                 width={600}
                 height={500}

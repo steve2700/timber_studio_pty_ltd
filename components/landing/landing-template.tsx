@@ -21,7 +21,7 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
           <div className="flex items-center gap-3">
             <Image
-              src="/timber-studio-logo.png"
+              src="/timber-studio-logo-160.png"
               alt="The Timber Studio logo"
               width={44}
               height={44}

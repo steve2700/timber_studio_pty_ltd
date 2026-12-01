@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
+import { PortfolioInstallations } from "@/components/portfolio-installations"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Phone, Star, Award, Users, CheckCircle, MapPin } from "lucide-react"
+import { Phone, Star, Award, Users, CheckCircle, MapPin, Mail } from "lucide-react"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 
 export const metadata: Metadata = {
   title: "★★★★★ Portfolio | Best Carpenter Johannesburg 2026 - 1000+ Completed Projects Gallery",
@@ -49,7 +51,7 @@ export default function PortfolioPage() {
       location: "Pretoria",
       price: "R35,000",
       description: "Handcrafted solid timber island with waterfall detailing and integrated breakfast bar seating",
-      image: "/kitchen-renovation-cost-johannesburg.png",
+      image: "/kitchen-renovation-cost-johannesburg.webp",
       features: ["Waterfall Detail", "Breakfast Bar", "Solid Timber", "Professional Installation"],
     },
     {
@@ -120,6 +122,15 @@ export default function PortfolioPage() {
               >
                 <Phone className="w-5 h-5" />
                 063 397 7498
+              </a>
+              <a
+                href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-lg font-semibold text-[#25D366] hover:text-white transition-colors"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+                WhatsApp us
               </a>
             </div>
 
@@ -219,6 +230,9 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      {/* Real installation photos */}
+      <PortfolioInstallations />
 
       {/* Process Section */}
       <section className="py-20 bg-white">
@@ -396,6 +410,22 @@ export default function PortfolioPage() {
             >
               <Phone className="w-5 h-5" />
               063 397 7498 - Call Now
+            </a>
+            <a
+              href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-lg font-semibold text-[#25D366] hover:text-white transition-colors"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              WhatsApp us
+            </a>
+            <a
+              href="mailto:info@timberstudio.co.za"
+              className="flex items-center gap-2 text-lg hover:text-amber-200 transition-colors"
+            >
+              <Mail className="w-5 h-5" />
+              info@timberstudio.co.za
             </a>
           </div>
         </div>

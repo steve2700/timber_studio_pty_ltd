@@ -13,6 +13,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { Suspense } from "react"
 import { ChromeGate } from "@/components/landing/chrome-gate"
+import { MobileContactBar } from "@/components/mobile-contact-bar"
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -177,6 +178,7 @@ export default function RootLayout({
                 <main className="flex-grow">{children}</main>
                 <ChromeGate>
                   <Footer />
+                  <MobileContactBar />
                 </ChromeGate>
               </div>
               <ChromeGate>

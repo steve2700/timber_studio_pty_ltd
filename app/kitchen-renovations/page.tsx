@@ -4,7 +4,8 @@ import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, Star, Shield, Award, Phone, ArrowRight, ChefHat } from "lucide-react"
+import { CheckCircle, Star, Shield, Award, Phone, ArrowRight, ChefHat, Mail } from "lucide-react"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 import { FAQAccordion } from "@/components/faq-accordion"
 
 export const metadata: Metadata = {
@@ -194,6 +195,12 @@ export default function KitchenRenovationsPage() {
                     <Phone className="mr-2 h-5 w-5" />
                     063 397 7498
                   </Link>
+                </Button>
+                <Button asChild size="lg" className="text-lg px-8 bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] border-0">
+                  <a href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote." target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="mr-2 h-5 w-5" />
+                    WhatsApp us
+                  </a>
                 </Button>
               </div>
 
@@ -563,6 +570,18 @@ export default function KitchenRenovationsPage() {
                   <Phone className="mr-2 h-5 w-5" />
                   Call: 063 397 7498
                 </Link>
+              </Button>
+              <Button asChild size="lg" className="text-lg px-8 bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] border-0">
+                <a href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote." target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="mr-2 h-5 w-5" />
+                  WhatsApp us
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="text-lg px-8 border-white text-white hover:bg-white hover:text-slate-900 bg-transparent">
+                <a href="mailto:info@timberstudio.co.za">
+                  <Mail className="mr-2 h-5 w-5" />
+                  info@timberstudio.co.za
+                </a>
               </Button>
             </div>
           </div>

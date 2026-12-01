@@ -4,7 +4,8 @@ import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { CheckCircle, Star, Shield, Award, Phone, ArrowRight, Briefcase, MapPin } from "lucide-react"
+import { CheckCircle, Star, Shield, Award, Phone, ArrowRight, Briefcase, MapPin, Mail } from "lucide-react"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 import { FAQAccordion } from "@/components/faq-accordion"
 
 export const metadata: Metadata = {
@@ -209,6 +210,12 @@ export default function HomeOfficeFitOutsPage() {
                     063 397 7498
                   </Link>
                 </Button>
+                <Button asChild size="lg" className="text-lg px-8 bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] border-0">
+                  <a href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote." target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="mr-2 h-5 w-5" />
+                    WhatsApp us
+                  </a>
+                </Button>
               </div>
 
               <div className="flex flex-wrap gap-6 text-sm">
@@ -230,7 +237,7 @@ export default function HomeOfficeFitOutsPage() {
             <div className="relative">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/home-office-study-fit-out-johannesburg.png"
+                  src="/home-office-study-fit-out-johannesburg.webp"
                   alt="Custom built-in home office with timber desk and floor-to-ceiling shelving fitted for a Johannesburg home"
                   width={600}
                   height={400}
@@ -411,7 +418,7 @@ export default function HomeOfficeFitOutsPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                src: "/home-office-study-fit-out-johannesburg.png",
+                src: "/home-office-study-fit-out-johannesburg.webp",
                 alt: "Built-in home office with timber desk and shelving in a Bryanston home",
                 caption: "Built-in Study - Bryanston",
               },
@@ -421,7 +428,7 @@ export default function HomeOfficeFitOutsPage() {
                 caption: "Study Fit-Out - Sandton",
               },
               {
-                src: "/office-fit-outs-johannesburg.png",
+                src: "/office-fit-outs-johannesburg.webp",
                 alt: "Home office fit-out with cabinetry and workstations in Johannesburg",
                 caption: "Home Office - Fourways",
               },
@@ -539,6 +546,18 @@ export default function HomeOfficeFitOutsPage() {
                   <Phone className="mr-2 h-5 w-5" />
                   Call: 063 397 7498
                 </Link>
+              </Button>
+              <Button asChild size="lg" className="text-lg px-8 bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] border-0">
+                <a href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote." target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="mr-2 h-5 w-5" />
+                  WhatsApp us
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="text-lg px-8 border-white text-white hover:bg-white hover:text-slate-900 bg-transparent">
+                <a href="mailto:info@timberstudio.co.za">
+                  <Mail className="mr-2 h-5 w-5" />
+                  info@timberstudio.co.za
+                </a>
               </Button>
             </div>
           </div>

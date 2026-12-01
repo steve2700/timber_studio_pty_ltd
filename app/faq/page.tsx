@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ArrowRight, Phone, Star } from "lucide-react"
+import { ArrowRight, Phone, Star, Mail } from "lucide-react"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 import { FAQAccordion } from "@/components/faq-accordion"
 
 export const metadata: Metadata = {
@@ -116,6 +117,18 @@ export default function FAQPage() {
                 <a href="tel:+27633977498">
                   <Phone className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
                   Call: 063 397 7498
+                </a>
+              </Button>
+              <Button asChild size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] border-0">
+                <a href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote." target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="mr-2 h-5 w-5" />
+                  WhatsApp us
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto bg-transparent">
+                <a href="mailto:info@timberstudio.co.za">
+                  <Mail className="mr-2 h-5 w-5" />
+                  info@timberstudio.co.za
                 </a>
               </Button>
             </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
+import { ContactQuoteForm } from "@/components/contact-quote-form"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -119,7 +120,7 @@ export default function ContactPage() {
 
             <div className="relative">
               <Image
-                src="/timber-studio-bespoke-joinery-johannesburg.png"
+                src="/timber-studio-bespoke-joinery-johannesburg.webp"
                 alt="Contact The Timber Studio - Bespoke joinery studio in Johannesburg for kitchen renovations"
                 width={600}
                 height={500}
@@ -229,168 +230,7 @@ export default function ContactPage() {
                 <CardTitle className="text-2xl text-center">Free Project Quote Form</CardTitle>
               </CardHeader>
               <CardContent className="p-8">
-                <form className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <Label htmlFor="name" className="text-slate-700 font-medium">
-                        Full Name *
-                      </Label>
-                      <Input id="name" name="name" required className="mt-1" placeholder="Enter your full name" />
-                    </div>
-                    <div>
-                      <Label htmlFor="phone" className="text-slate-700 font-medium">
-                        Phone Number *
-                      </Label>
-                      <Input id="phone" name="phone" type="tel" required className="mt-1" placeholder="067 123 4567" />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <Label htmlFor="email" className="text-slate-700 font-medium">
-                        Email Address *
-                      </Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        required
-                        className="mt-1"
-                        placeholder="your.email@example.com"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="location" className="text-slate-700 font-medium">
-                        Location/Area *
-                      </Label>
-                      <Select name="location">
-                        <SelectTrigger className="mt-1">
-                          <SelectValue placeholder="Select your area" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="johannesburg-south">Johannesburg South</SelectItem>
-                          <SelectItem value="sandton">Sandton & Rosebank</SelectItem>
-                          <SelectItem value="randburg">Randburg & Fourways</SelectItem>
-                          <SelectItem value="kempton-park">Kempton Park & Boksburg</SelectItem>
-                          <SelectItem value="pretoria">Pretoria & Centurion</SelectItem>
-                          <SelectItem value="midrand">Midrand & Edenvale</SelectItem>
-                          <SelectItem value="roodepoort">Roodepoort & Krugersdorp</SelectItem>
-                          <SelectItem value="other">Other (specify in message)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="service" className="text-slate-700 font-medium">
-                      Service Required *
-                    </Label>
-                    <Select name="service">
-                      <SelectTrigger className="mt-1">
-                        <SelectValue placeholder="Select service type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="kitchen-renovation">Kitchen Renovation</SelectItem>
-                        <SelectItem value="built-in-cupboards">Built-in Cupboards</SelectItem>
-                        <SelectItem value="custom-joinery">Custom Joinery & Cabinetry</SelectItem>
-                        <SelectItem value="decking-flooring">Decking & Flooring</SelectItem>
-                        <SelectItem value="drywall-ceilings">Drywall & Ceilings</SelectItem>
-                        <SelectItem value="multiple-services">Multiple Services</SelectItem>
-                        <SelectItem value="consultation">General Consultation</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="budget" className="text-slate-700 font-medium">
-                      Estimated Budget Range
-                    </Label>
-                    <Select name="budget">
-                      <SelectTrigger className="mt-1">
-                        <SelectValue placeholder="Select budget range (optional)" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="under-20k">Under R20,000</SelectItem>
-                        <SelectItem value="20k-50k">R20,000 - R50,000</SelectItem>
-                        <SelectItem value="50k-100k">R50,000 - R100,000</SelectItem>
-                        <SelectItem value="100k-200k">R100,000 - R200,000</SelectItem>
-                        <SelectItem value="over-200k">Over R200,000</SelectItem>
-                        <SelectItem value="discuss">Prefer to discuss</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="timeline" className="text-slate-700 font-medium">
-                      Project Timeline
-                    </Label>
-                    <Select name="timeline">
-                      <SelectTrigger className="mt-1">
-                        <SelectValue placeholder="When do you want to start?" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="asap">As soon as possible</SelectItem>
-                        <SelectItem value="1-month">Within 1 month</SelectItem>
-                        <SelectItem value="2-3-months">2-3 months</SelectItem>
-                        <SelectItem value="3-6-months">3-6 months</SelectItem>
-                        <SelectItem value="planning">Just planning/getting quotes</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="message" className="text-slate-700 font-medium">
-                      Project Details *
-                    </Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={5}
-                      className="mt-1"
-                      placeholder="Please describe your project in detail. Include dimensions, materials preferences, specific requirements, and any other relevant information..."
-                    />
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
-                      <Checkbox id="consultation" name="consultation" />
-                      <Label htmlFor="consultation" className="text-sm text-slate-700">
-                        I would like to schedule a free on-site consultation
-                      </Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Checkbox id="updates" name="updates" />
-                      <Label htmlFor="updates" className="text-sm text-slate-700">
-                        Send me updates about new services and special offers
-                      </Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Checkbox id="privacy" name="privacy" required />
-                      <Label htmlFor="privacy" className="text-sm text-slate-700">
-                        I agree to the{" "}
-                        <Link href="/privacy" className="text-amber-600 hover:underline">
-                          Privacy Policy
-                        </Link>{" "}
-                        and{" "}
-                        <Link href="/terms" className="text-amber-600 hover:underline">
-                          Terms of Service
-                        </Link>{" "}
-                        *
-                      </Label>
-                    </div>
-                  </div>
-
-                  <div className="text-center">
-                    <Button type="submit" size="lg" className="bg-amber-600 hover:bg-amber-700 text-lg px-12 py-4">
-                      Get My Free Quote
-                      <ArrowRight className="ml-2 w-5 h-5" />
-                    </Button>
-                    <p className="text-sm text-slate-600 mt-3">
-                      We'll respond within 24 hours with your detailed quote
-                    </p>
-                  </div>
-                </form>
+                <ContactQuoteForm />
               </CardContent>
             </Card>
           </div>

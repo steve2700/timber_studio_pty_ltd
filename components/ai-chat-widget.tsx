@@ -163,7 +163,7 @@ export function AIChatWidget() {
 
   if (!isOpen) {
     return (
-      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
+      <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50">
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
@@ -182,7 +182,7 @@ export function AIChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-[380px] md:max-w-[400px] animate-in slide-in-from-bottom-5 duration-300">
+    <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-[380px] md:max-w-[400px] animate-in slide-in-from-bottom-5 duration-300">
       <Card className="shadow-2xl border-0 overflow-hidden">
         <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-3 md:p-4">
           <div className="flex items-center justify-between">

@@ -6,7 +6,7 @@ export function FloatingWhatsApp() {
   const message = "Hi! I am interested in your carpentry services. Can you help me with a quote?"
   const whatsappUrl = `https://wa.me/${whatsappNumber.replace("+", "")}?text=${encodeURIComponent(message)}`
   return (
-    <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50">
+    <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50 hidden md:block">
       <div className="relative">
         {showTooltip && (
           <div className="absolute bottom-16 left-0 mb-2 px-3 py-2 bg-slate-900 text-white text-sm rounded-lg whitespace-nowrap shadow-lg max-w-[200px] text-center">

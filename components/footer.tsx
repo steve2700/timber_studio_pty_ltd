@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Linkedin, Star, ShieldCheck, Hammer, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -128,12 +129,7 @@ export function Footer() {
           <div className="space-y-6">
             <div>
               <div className="mb-4 flex items-center space-x-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded bg-walnut ring-1 ring-copper/50">
-                  <span className="font-serif text-sm font-bold">
-                    <span className="text-copper-light">T</span>
-                    <span className="text-gold">S</span>
-                  </span>
-                </div>
+                <Image src="/timber-studio-logo-160.png" alt="The Timber Studio logo" width={40} height={40} className="h-10 w-10 rounded flex-shrink-0 object-contain" />
                 <div>
                   <div className="font-serif text-lg font-bold text-gold-light">The Timber Studio</div>
                   <div className="text-sm tracking-wide text-cream/60">Design · Craft · Build</div>

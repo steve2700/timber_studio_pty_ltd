@@ -12,6 +12,7 @@ import { AnalyticsProvider } from "@/components/analytics-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { Suspense } from "react"
+import { ChromeGate } from "@/components/landing/chrome-gate"
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -168,13 +169,20 @@ export default function RootLayout({
           <AnalyticsProvider>
             <Suspense fallback={null}>
               <div className="flex flex-col min-h-screen">
-                <Header />
-                <Breadcrumbs />
+                {/* ChromeGate hides the normal menu/footer/chat on /lp/* ad landing pages */}
+                <ChromeGate>
+                  <Header />
+                  <Breadcrumbs />
+                </ChromeGate>
                 <main className="flex-grow">{children}</main>
-                <Footer />
+                <ChromeGate>
+                  <Footer />
+                </ChromeGate>
               </div>
-              <FloatingWhatsApp />
-              <AIChatWidget />
+              <ChromeGate>
+                <FloatingWhatsApp />
+                <AIChatWidget />
+              </ChromeGate>
               <GoogleBusinessSchema
                 businessName="The Timber Studio"
                 description="Bespoke carpentry and custom joinery studio serving Gauteng. Custom kitchens, built-in cupboards, solid timber doors, decking and flooring."

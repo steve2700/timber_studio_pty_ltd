@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, Camera, Clock, Mail, MapPin, Phone } from "lucide-react"
-import { ContactQuoteForm } from "@/components/contact-quote-form"
+import { JobCard } from "@/components/landing/job-card"
 import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 
 export const metadata: Metadata = {
@@ -47,6 +47,35 @@ const areas = [
   "Pretoria & Centurion",
   "Midrand & Edenvale",
   "Roodepoort & Krugersdorp",
+]
+
+const contactJobs = [
+  { emoji: "🍳", label: "Kitchen" },
+  { emoji: "🛏️", label: "Wardrobes & built-in cupboards" },
+  { emoji: "📺", label: "TV wall / feature wall" },
+  { emoji: "🚪", label: "Doors" },
+  { emoji: "💼", label: "Home office / study" },
+  { emoji: "🚿", label: "Bathroom" },
+  { emoji: "🪵", label: "Decking & flooring" },
+  { emoji: "🧱", label: "Drywall & ceilings" },
+  { emoji: "🪑", label: "Custom furniture" },
+  { emoji: "🌳", label: "Pergola / outdoor timber" },
+  { emoji: "✨", label: "Something else" },
+]
+
+const jobCardAreas = ["Johannesburg", "Sandton", "Randburg", "Fourways", "Midrand", "Centurion", "Pretoria", "Roodepoort"]
+
+const services = [
+  { emoji: "🍳", title: "Kitchens", text: "Kitchen cupboard installation and full kitchen renovations, planned around how you cook and live.", href: "/kitchen-renovations" },
+  { emoji: "🛏️", title: "Wardrobes & built-in cupboards", text: "Walk-in and floor-to-ceiling wardrobes, bedroom cupboards and smart storage.", href: "/built-in-cupboards" },
+  { emoji: "📺", title: "TV walls & feature walls", text: "Floating TV units, marble-look panels and slatted timber feature walls.", href: "/lp/tv-walls-and-feature-walls" },
+  { emoji: "🚪", title: "Doors", text: "Door fitting and hanging, frames, handles and locks, inside and out.", href: "/door-installation" },
+  { emoji: "💼", title: "Home office & study fit-outs", text: "Built-in desks, shelving and drawers for a calm, organised workspace.", href: "/home-office-fit-outs" },
+  { emoji: "🚿", title: "Bathroom renovations", text: "Vanities, storage and neat finishing for a bathroom you enjoy.", href: "/bathroom-renovations" },
+  { emoji: "🪵", title: "Decking & flooring", text: "Timber decking and flooring that warms up your home and outdoor spaces.", href: "/decking-flooring" },
+  { emoji: "🧱", title: "Drywall & ceilings", text: "Clean walls and ceilings, neatly finished.", href: "/drywall-ceilings" },
+  { emoji: "🪑", title: "Custom furniture", text: "Bespoke tables, units and pieces designed around your space.", href: "/custom-furniture" },
+  { emoji: "🌳", title: "Pergolas & outdoor timber", text: "Pergolas and timber structures for relaxed outdoor living.", href: "/outdoor-timber-structures" },
 ]
 
 const photos = [
@@ -104,6 +133,10 @@ export default function ContactPage() {
               <a href={mailto} className="font-semibold text-gold underline underline-offset-4 hover:text-cream">
                 {EMAIL}
               </a>
+            </p>
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-cream/70">
+              Kitchens · Wardrobes &amp; built-in cupboards · TV &amp; feature walls · Doors · Home offices · Bathrooms · Decking &amp; flooring ·
+              Drywall &amp; ceilings · Custom furniture · Pergolas
             </p>
           </div>
         </div>
@@ -187,10 +220,10 @@ export default function ContactPage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div>
-              <h2 className="text-3xl font-bold text-slate-800 lg:text-4xl">Tell us about your project</h2>
+              <h2 className="text-3xl font-bold text-slate-800 lg:text-4xl">Tell us about your project in 30 seconds</h2>
               <p className="mt-4 text-lg leading-relaxed text-slate-600">
-                A few details help us come back with a quote that fits. Send it on WhatsApp or by email, whichever you prefer. It takes
-                about a minute.
+                No long forms. Just tap your way through five quick questions, and we&rsquo;ll send it on WhatsApp or email, whichever you
+                prefer. You can add photos right after.
               </p>
 
               <h3 className="mt-8 text-xl font-bold text-slate-800">What happens next</h3>
@@ -219,16 +252,50 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-100 sm:p-8">
-              <h3 className="mb-6 text-2xl font-bold text-slate-800">Get your free quote</h3>
-              <ContactQuoteForm />
-            </div>
+            <JobCard
+              page="contact"
+              jobs={contactJobs}
+              areas={jobCardAreas}
+              haveLabel="I already have the materials"
+              jobsLayout="grid"
+              firstQuestion="What do you need help with?"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-white py-16" aria-labelledby="our-services">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <h2 id="our-services" className="text-3xl font-bold text-slate-800 lg:text-4xl">What we can help you with</h2>
+            <p className="mt-3 text-lg text-slate-600">Not sure what you need? Tell us what&rsquo;s bothering you, and we&rsquo;ll point you in the right direction.</p>
+          </div>
+          <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((sv) => (
+              <Link
+                key={sv.title}
+                href={sv.href}
+                className="group flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-lg"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-50 text-2xl" aria-hidden="true">
+                  {sv.emoji}
+                </span>
+                <span>
+                  <span className="block text-lg font-bold text-slate-800">{sv.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-slate-600">{sv.text}</span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-amber-700 group-hover:underline">
+                    Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
       {/* RECENT WORK */}
-      <section className="bg-white py-16">
+      <section className="bg-slate-50 py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-8 max-w-2xl text-center">
             <h2 className="text-3xl font-bold text-slate-800 lg:text-4xl">See what we&rsquo;ve built for other homes</h2>
@@ -251,7 +318,7 @@ export default function ContactPage() {
       </section>
 
       {/* HOURS & AREAS */}
-      <section className="bg-slate-50 py-16">
+      <section className="bg-white py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-100">

@@ -13,6 +13,9 @@ type Props = {
   jobs: Option[]
   areas: string[]
   haveLabel?: string
+  /** "grid" = compact two-column tiles (best when there are many services) */
+  jobsLayout?: "list" | "grid"
+  firstQuestion?: string
 }
 
 const STATUS_REST: Option[] = [
@@ -49,9 +52,26 @@ function OptionButton({ o, selected, onPick }: { o: Option; selected: boolean; o
   )
 }
 
+function TileButton({ o, selected, onPick, wide }: { o: Option; selected: boolean; onPick: () => void; wide?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onPick}
+      className={`flex flex-col items-center justify-center gap-2 rounded-2xl border-2 px-2 py-4 text-center text-sm font-semibold leading-snug transition active:scale-[0.97] ${
+        wide ? "col-span-2" : ""
+      } ${selected ? "border-copper bg-copper/10" : "border-charcoal/10 bg-white hover:border-copper/60"}`}
+    >
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cream text-2xl" aria-hidden="true">
+        {o.emoji}
+      </span>
+      {o.label}
+    </button>
+  )
+}
+
 // A tap-friendly "job card" that collects the details an installer needs,
 // then opens WhatsApp with everything already typed. No backend required.
-export function JobCard({ page, jobs, areas, haveLabel }: Props) {
+export function JobCard({ page, jobs, areas, haveLabel, jobsLayout = "list", firstQuestion }: Props) {
   const STATUS: Option[] = [{ emoji: "📦", label: haveLabel ?? "I already have the units" }, ...STATUS_REST]
   const [step, setStep] = useState(0)
   const [job, setJob] = useState("")
@@ -148,7 +168,7 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
   }
 
   const questions = [
-    "What are we installing for you?",
+    firstQuestion ?? "What are we installing for you?",
     "Where are you at with it?",
     "When would you like it done?",
     "Where is the home?",
@@ -199,13 +219,26 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
           <div key={step} className="animate-in fade-in slide-in-from-right-6 duration-300">
             <h3 className="font-serif text-2xl font-bold leading-tight sm:text-3xl">{questions[step]}</h3>
 
-            {step === 0 && (
-              <div className="mt-5 space-y-3">
-                {jobs.map((o) => (
-                  <OptionButton key={o.label} o={o} selected={job === o.label} onPick={() => pick(setJob, o.label)} />
-                ))}
-              </div>
-            )}
+            {step === 0 &&
+              (jobsLayout === "grid" ? (
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  {jobs.map((o, i) => (
+                    <TileButton
+                      key={o.label}
+                      o={o}
+                      selected={job === o.label}
+                      onPick={() => pick(setJob, o.label)}
+                      wide={jobs.length % 2 === 1 && i === jobs.length - 1}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-5 space-y-3">
+                  {jobs.map((o) => (
+                    <OptionButton key={o.label} o={o} selected={job === o.label} onPick={() => pick(setJob, o.label)} />
+                  ))}
+                </div>
+              ))}
 
             {step === 1 && (
               <div className="mt-5 space-y-3">

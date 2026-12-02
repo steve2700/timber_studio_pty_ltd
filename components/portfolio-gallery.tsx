@@ -1,23 +1,18 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronLeft, ChevronRight, Mail, Phone, X, ZoomIn } from "lucide-react"
+import { Mail, Phone, ZoomIn } from "lucide-react"
 import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
+import { PhotoLightbox } from "@/components/photo-lightbox"
 import { portfolioCategories, portfolioItems, type PortfolioCategory } from "@/lib/portfolio-data"
 
 type Filter = "all" | PortfolioCategory
 
-const waLink = (caption: string) =>
-  "https://wa.me/27633977498?text=" +
-  encodeURIComponent(`Hi The Timber Studio, I love this one on your portfolio: "${caption}". Can I get a free quote for something similar?`)
-
 export function PortfolioGallery() {
   const [filter, setFilter] = useState<Filter>("all")
   const [open, setOpen] = useState<number | null>(null)
-  const touchX = useRef<number | null>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: portfolioItems.length }
@@ -29,31 +24,6 @@ export function PortfolioGallery() {
     () => (filter === "all" ? portfolioItems : portfolioItems.filter((i) => i.cats.includes(filter))),
     [filter],
   )
-
-  const go = useCallback(
-    (d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length)),
-    [shown.length],
-  )
-
-  // keyboard + scroll lock while the lightbox is open
-  useEffect(() => {
-    if (open === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null)
-      if (e.key === "ArrowRight") go(1)
-      if (e.key === "ArrowLeft") go(-1)
-    }
-    document.addEventListener("keydown", onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    closeRef.current?.focus()
-    return () => {
-      document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = prev
-    }
-  }, [open, go])
-
-  const current = open !== null ? shown[open] : null
 
   return (
     <section className="bg-slate-50 py-20" aria-labelledby="our-work">
@@ -167,85 +137,14 @@ export function PortfolioGallery() {
         </p>
       </div>
 
-      {/* Lightbox */}
-      {current && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={current.caption}
-          className="fixed inset-0 z-[70] flex flex-col bg-black/95 animate-in fade-in duration-200"
-          onClick={() => setOpen(null)}
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return
-            const dx = e.changedTouches[0].clientX - touchX.current
-            touchX.current = null
-            if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
-          }}
-        >
-          <div className="flex items-center justify-between px-4 py-3 text-white">
-            <span className="text-sm text-white/70">
-              {(open ?? 0) + 1} / {shown.length}
-            </span>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={() => setOpen(null)}
-              aria-label="Close photo"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
-            >
-              <X className="h-6 w-6" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Previous photo"
-              className="absolute left-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25 sm:left-4"
-            >
-              <ChevronLeft className="h-7 w-7" aria-hidden="true" />
-            </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={current.src}
-              src={current.src}
-              alt={current.alt}
-              className="max-h-full max-w-full rounded-lg object-contain animate-in fade-in zoom-in-95 duration-300"
-            />
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Next photo"
-              className="absolute right-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/25 sm:right-4"
-            >
-              <ChevronRight className="h-7 w-7" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="px-4 pb-5 pt-3 text-center text-white" onClick={(e) => e.stopPropagation()}>
-            <p className="mb-3 text-lg font-semibold">{current.caption}</p>
-            <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
-              <a
-                href={waLink(current.caption)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-bold text-[#06310f] hover:bg-[#20bd5a] sm:w-auto"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                I want something like this
-              </a>
-              <a
-                href="tel:+27633977498"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber-600 px-6 py-3 font-bold text-white hover:bg-amber-700 sm:w-auto"
-              >
-                <Phone className="h-5 w-5" aria-hidden="true" />
-                063 397 7498
-              </a>
-            </div>
-          </div>
-        </div>
+      {open !== null && shown[open] && (
+        <PhotoLightbox
+          items={shown.map((i) => ({ src: i.src, alt: i.alt, caption: i.caption }))}
+          index={open}
+          onIndexChange={setOpen}
+          onClose={() => setOpen(null)}
+          page="portfolio"
+        />
       )}
     </section>
   )

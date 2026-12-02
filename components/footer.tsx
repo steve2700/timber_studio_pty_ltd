@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Linkedin, Star, ShieldCheck, Hammer, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -53,6 +54,13 @@ export function Footer() {
   ]
 
   // Real, confirmed accounts.
+  // Ad landing pages: quick ways for visitors to request a quote
+  const quotePages = [
+    { name: "Kitchens & Built-in Wardrobes", href: "/lp/kitchens-and-built-in-cupboards" },
+    { name: "TV Walls & Feature Walls", href: "/lp/tv-walls-and-feature-walls" },
+    { name: "Door Fitters Near Me", href: "/lp/door-fitters-near-me" },
+  ]
+
   const socialLinks = [
     { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61591863510143", icon: Facebook },
     { name: "Instagram", href: "https://www.instagram.com/timberstudioza_/", icon: Instagram },
@@ -73,16 +81,39 @@ export function Footer() {
               Free, no-obligation quotes across Gauteng.
             </p>
           </div>
-          <div className="flex w-full gap-3 sm:w-auto">
-            <Button asChild className="flex-1 bg-copper hover:bg-copper-dark sm:flex-none">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            <Button asChild className="bg-copper hover:bg-copper-dark">
               <Link href="/contact">Get a Free Quote</Link>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="flex-1 border-cream/25 bg-transparent text-cream hover:border-gold hover:text-gold sm:flex-none"
+              className="border-cream/25 bg-transparent text-cream hover:border-gold hover:text-gold"
             >
-              <a href="tel:+27633977498">063 397 7498</a>
+              <a href="tel:+27633977498">
+                <Phone className="mr-2 h-4 w-4" aria-hidden="true" />
+                063 397 7498
+              </a>
+            </Button>
+            <Button asChild className="bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a]">
+              <a
+                href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="mr-2 h-4 w-4" />
+                WhatsApp
+              </a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="border-cream/25 bg-transparent text-cream hover:border-gold hover:text-gold"
+            >
+              <a href="mailto:info@timberstudio.co.za?subject=Quote%20request">
+                <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                Email us
+              </a>
             </Button>
           </div>
         </div>
@@ -151,8 +182,23 @@ export function Footer() {
               </div>
 
               <div className="flex items-center space-x-3">
-                <Mail className="h-5 w-5 flex-shrink-0 text-gold-light" />
-                <a href="mailto:info@timberstudio.co.za" className="transition-colors hover:text-gold-light">
+                <WhatsAppIcon className="h-5 w-5 flex-shrink-0 text-gold-light" />
+                <a
+                  href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-gold-light"
+                >
+                  WhatsApp us
+                </a>
+              </div>
+
+              <div className="flex items-start space-x-3">
+                <Mail className="mt-0.5 h-5 w-5 flex-shrink-0 text-gold-light" />
+                <a
+                  href="mailto:info@timberstudio.co.za?subject=Quote%20request"
+                  className="break-all font-medium text-cream transition-colors hover:text-gold-light"
+                >
                   info@timberstudio.co.za
                 </a>
               </div>
@@ -190,6 +236,21 @@ export function Footer() {
 
           {/* Services */}
           <div>
+            <h4 className="mb-4 text-lg font-semibold text-gold-light">Get a Quick Quote</h4>
+            <ul className="mb-8 space-y-3">
+              {quotePages.map((page) => (
+                <li key={page.href}>
+                  <Link
+                    href={page.href}
+                    className="group flex items-center font-medium text-cream transition-colors hover:text-gold-light"
+                  >
+                    <span className="mr-3 h-2 w-2 rounded-full bg-gold transition-colors group-hover:bg-gold-light" />
+                    {page.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
             <h4 className="mb-6 text-lg font-semibold text-gold-light">Our Services</h4>
             <ul className="space-y-3">
               {services.map((service) => (

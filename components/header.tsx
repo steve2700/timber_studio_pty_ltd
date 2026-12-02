@@ -4,9 +4,9 @@ import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Menu, Phone, Mail, MapPin, ChevronDown, Star } from "lucide-react"
+import { Menu, Phone, Mail, MapPin, ChevronDown, Star, Clock, X } from "lucide-react"
 import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 
 export function Header() {
@@ -19,6 +19,13 @@ export function Header() {
     { name: "Decking & Flooring", href: "/decking-flooring" },
     { name: "Drywall & Ceilings", href: "/drywall-ceilings" },
     { name: "Door Installation", href: "/door-installation" },
+  ]
+
+  // Ad landing pages: quick ways for visitors to request a quote
+  const quotePages = [
+    { name: "Kitchens & Built-in Wardrobes", href: "/lp/kitchens-and-built-in-cupboards" },
+    { name: "TV Walls & Feature Walls", href: "/lp/tv-walls-and-feature-walls" },
+    { name: "Door Fitters Near Me", href: "/lp/door-fitters-near-me" },
   ]
 
   const collections = [
@@ -84,7 +91,7 @@ export function Header() {
               </a>
               <a
                 href="mailto:info@timberstudio.co.za"
-                className="hidden md:flex items-center space-x-1.5 text-cream/90 hover:text-gold transition-colors"
+                className="flex items-center space-x-1.5 text-cream/90 hover:text-gold transition-colors"
               >
                 <Mail className="h-3.5 w-3.5 text-gold" />
                 <span>info@timberstudio.co.za</span>
@@ -96,8 +103,8 @@ export function Header() {
                 <span>Serving Greater Johannesburg &amp; Pretoria</span>
               </div>
               <div className="flex items-center space-x-1.5">
-                <span className="text-gold tracking-wide">★★★★★</span>
-                <span className="text-cream/90">5.0 · 1000+ Projects</span>
+                <Clock className="h-3.5 w-3.5 text-gold" />
+                <span className="text-cream/90">Free quotes · Mon–Sat</span>
               </div>
             </div>
           </div>
@@ -130,6 +137,23 @@ export function Header() {
               </button>
               <div className="absolute left-0 top-full mt-2 w-64 rounded-lg bg-card shadow-xl ring-1 ring-border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">
                 <div className="py-2">
+                  <div className="px-4 py-1.5 text-xs font-semibold text-amber-700 uppercase tracking-wider">
+                    Get a Quick Quote
+                  </div>
+                  {quotePages.map((page) => (
+                    <Link
+                      key={page.href}
+                      href={page.href}
+                      className="flex items-center justify-between px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-amber-50 hover:text-amber-700 transition-colors"
+                    >
+                      {page.name}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  ))}
+                  <div className="border-t border-border my-1.5" />
+                  <div className="px-4 py-1.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    All Services
+                  </div>
                   {services.map((service) => (
                     <Link
                       key={service.href}
@@ -216,17 +240,26 @@ export function Header() {
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] sm:w-[350px] p-0">
+              <SheetContent side="right" hideClose className="w-[280px] sm:w-[350px] p-0">
                 <div className="flex flex-col h-full">
                   {/* Header */}
-                  <div className="flex items-center justify-between p-4 sm:p-6 border-b bg-slate-50">
-                    <Link href="/" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
+                  <div className="flex items-center justify-between gap-3 p-4 sm:p-6 border-b bg-slate-50">
+                    <Link href="/" className="flex min-w-0 items-center space-x-2" onClick={() => setIsOpen(false)}>
                       <Image src="/timber-studio-logo-160.png" alt="The Timber Studio logo" width={40} height={40} className="h-8 w-8 rounded flex-shrink-0 object-contain" />
                       <div>
                         <div className="font-serif font-bold text-base text-slate-900">The Timber Studio</div>
                         <div className="text-xs text-slate-600 tracking-wide">Design · Craft · Build</div>
                       </div>
                     </Link>
+                    <SheetClose asChild>
+                      <button
+                        type="button"
+                        aria-label="Close menu"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-slate-700 transition-colors hover:bg-amber-100 hover:text-amber-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                      >
+                        <X className="h-5 w-5" aria-hidden="true" />
+                      </button>
+                    </SheetClose>
                   </div>
 
                   {/* Scrollable Navigation */}
@@ -243,6 +276,21 @@ export function Header() {
                       <div className="space-y-3">
                         <div className="text-lg font-medium text-slate-900">Services</div>
                         <div className="pl-4 space-y-3 border-l-2 border-amber-100">
+                          <div className="rounded-lg bg-amber-50 p-3 ring-1 ring-amber-200">
+                            <div className="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-2">
+                              Get a Quick Quote
+                            </div>
+                            {quotePages.map((page) => (
+                              <Link
+                                key={page.href}
+                                href={page.href}
+                                className="block text-sm font-semibold text-slate-800 hover:text-amber-700 transition-colors py-1.5"
+                                onClick={() => setIsOpen(false)}
+                              >
+                                {page.name} →
+                              </Link>
+                            ))}
+                          </div>
                           {services.map((service) => (
                             <Link
                               key={service.href}
@@ -328,23 +376,40 @@ export function Header() {
 
                   {/* Footer */}
                   <div className="border-t p-4 sm:p-6 space-y-4 bg-slate-50">
-                    <div className="flex items-center space-x-2 text-sm text-slate-600">
-                      <Phone className="h-4 w-4 text-amber-600" />
-                      <a href="tel:+27633977498" className="hover:text-amber-600 transition-colors">
-                        063 397 7498
+                    <div className="grid grid-cols-3 gap-2">
+                      <a
+                        href="tel:+27633977498"
+                        className="flex flex-col items-center gap-1 rounded-xl bg-amber-600 px-2 py-3 text-xs font-bold text-white"
+                      >
+                        <Phone className="h-5 w-5" />
+                        Call
+                      </a>
+                      <a
+                        href="https://wa.me/27633977498?text=Hi%20The%20Timber%20Studio%2C%20I%27d%20like%20a%20free%20quote."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center gap-1 rounded-xl bg-[#25D366] px-2 py-3 text-xs font-bold text-[#06310f]"
+                      >
+                        <WhatsAppIcon className="h-5 w-5" />
+                        WhatsApp
+                      </a>
+                      <a
+                        href="mailto:info@timberstudio.co.za?subject=Quote%20request"
+                        className="flex flex-col items-center gap-1 rounded-xl bg-slate-900 px-2 py-3 text-xs font-bold text-white"
+                      >
+                        <Mail className="h-5 w-5" />
+                        Email
                       </a>
                     </div>
-                    <div className="flex items-center space-x-2 text-sm text-slate-600">
-                      <Mail className="h-4 w-4 text-amber-600" />
-                      <span>info@timberstudio.co.za</span>
-                    </div>
-                    <div className="flex items-center space-x-2 text-sm text-slate-600">
+                    <a
+                      href="mailto:info@timberstudio.co.za?subject=Quote%20request"
+                      className="block break-all text-center text-sm font-semibold text-slate-700 underline underline-offset-4"
+                    >
+                      info@timberstudio.co.za
+                    </a>
+                    <div className="flex items-center justify-center space-x-2 text-sm text-slate-600">
                       <MapPin className="h-4 w-4 text-amber-600" />
-                      <span>Johannesburg & Pretoria</span>
-                    </div>
-                    <div className="flex items-center space-x-1 text-sm">
-                      <Star className="h-4 w-4 text-amber-400 fill-current" />
-                      <span className="text-amber-600 font-medium">★★★★★ 5.0 Rating</span>
+                      <span>Johannesburg &amp; Pretoria</span>
                     </div>
                     <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
                       <Link href="/contact" onClick={() => setIsOpen(false)}>

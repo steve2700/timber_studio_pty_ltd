@@ -5,6 +5,7 @@ import { CONTACT } from "@/lib/landing-config"
 import type { LandingContent } from "@/lib/landing-content"
 import { CallButton, WhatsAppButton } from "./cta-buttons"
 import { HeroSlideshow } from "./hero-slideshow"
+import { LpGallery } from "./lp-gallery"
 import { JobCard } from "./job-card"
 import { StickyCta } from "./sticky-cta"
 
@@ -34,6 +35,13 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
             </div>
           </div>
           <a
+            href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Quote request")}`}
+            className="ml-auto mr-4 hidden items-center gap-2 text-sm font-semibold text-charcoal/80 underline-offset-4 hover:text-copper-dark hover:underline md:flex"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            {CONTACT.email}
+          </a>
+          <a
             href={`tel:${CONTACT.phoneTel}`}
             className="flex items-center gap-2 rounded-full bg-copper px-4 py-2.5 text-base font-bold text-white hover:bg-copper-dark sm:text-lg"
             aria-label={`Call ${CONTACT.phoneDisplay}`}
@@ -61,12 +69,18 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
               <WhatsAppButton page={page} location="hero" whatsappMessage={wa} />
             </div>
 
-            <a
-              href="#quote"
-              className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-gold underline underline-offset-4 hover:text-cream"
-            >
-              Or start your 30-second job card →
-            </a>
+            <div className="mt-5 flex flex-col gap-2 text-base sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+              <a href="#quote" className="font-semibold text-gold underline underline-offset-4 hover:text-cream">
+                Or start your 30-second job card →
+              </a>
+              <a
+                href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Quote request")}`}
+                className="inline-flex items-center gap-2 font-semibold text-cream/90 underline-offset-4 hover:text-gold hover:underline"
+              >
+                <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                Prefer email? {CONTACT.email}
+              </a>
+            </div>
 
             <ul className="mt-6 grid gap-2 text-sm text-cream/80 sm:grid-cols-1">
               {c.trust.map((t) => (
@@ -78,7 +92,7 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
             </ul>
           </div>
 
-          <HeroSlideshow slides={c.heroImages} />
+          <HeroSlideshow slides={c.heroImages} page={page} />
         </div>
       </section>
 
@@ -105,23 +119,7 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">{c.galleryTitle}</h2>
             <p className="mt-3 text-lg text-charcoal/70">{c.gallerySub}</p>
           </div>
-          <div className="mt-10 columns-2 gap-3 sm:gap-4 lg:columns-3">
-            {c.gallery.map((g) => (
-              <figure key={g.src} className="mb-3 break-inside-avoid overflow-hidden rounded-2xl bg-white shadow-sm sm:mb-4">
-                <div className={`relative w-full ${g.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}>
-                  <Image
-                    src={g.src}
-                    alt={g.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, 50vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="px-3 py-2.5 text-sm font-medium text-charcoal/80">{g.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <LpGallery items={c.gallery} page={page} />
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <CallButton page={page} location="after-gallery" />
             <WhatsAppButton page={page} location="after-gallery" whatsappMessage={wa} />
@@ -209,6 +207,13 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
               {CONTACT.phoneDisplay}
             </a>
             <WhatsAppButton page={page} location="mid-band" whatsappMessage={wa} />
+            <a
+              href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Quote request")}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 px-7 py-3.5 text-lg font-bold text-white hover:bg-white/10"
+            >
+              <Mail className="h-5 w-5" aria-hidden="true" />
+              Email us
+            </a>
           </div>
         </div>
       </section>
@@ -241,6 +246,13 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
             <div className="mt-8 space-y-3">
               <CallButton page={page} location="final" className="w-full sm:w-auto" />
               <WhatsAppButton page={page} location="final" whatsappMessage={wa} className="w-full sm:w-auto" />
+              <a
+                href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Quote request")}`}
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full border-2 border-cream/60 px-7 py-4 text-lg font-bold text-cream hover:bg-white/10 sm:w-auto sm:text-xl"
+              >
+                <Mail className="h-6 w-6 shrink-0" aria-hidden="true" />
+                Email {CONTACT.email}
+              </a>
             </div>
 
             <ul className="mt-8 space-y-2 text-cream/80">

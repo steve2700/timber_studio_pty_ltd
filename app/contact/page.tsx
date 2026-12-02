@@ -1,41 +1,22 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
+import { ArrowRight, Camera, Clock, Mail, MapPin, Phone } from "lucide-react"
 import { ContactQuoteForm } from "@/components/contact-quote-form"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Checkbox } from "@/components/ui/checkbox"
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-  Star,
-  CheckCircle,
-  ArrowRight,
-  MessageSquare,
-  Calendar,
-  Shield,
-  Award,
-  Users,
-  Wrench,
-} from "lucide-react"
+import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
 
 export const metadata: Metadata = {
-  title: "Contact Johannesburg's #1 Carpenter | Free Quotes Kitchen Renovations 2026",
+  title: "Contact The Timber Studio | Free Quotes for Kitchens, Wardrobes, TV Walls & Doors",
   description:
-    "Contact The Timber Studio for free quotes on kitchen renovations, built-in cupboards & custom joinery. Call 063 397 7498 or email info@timberstudio.co.za. 5-star rated carpenter serving Johannesburg, Sandton, Randburg.",
+    "Contact The Timber Studio for a free quote on kitchen installation, built-in wardrobes, TV walls, feature walls and doors. Call 063 397 7498, WhatsApp us or email info@timberstudio.co.za.",
   keywords:
-    "contact carpenter Johannesburg, free kitchen renovation quote, custom joinery quote Johannesburg, built-in cupboards quote, carpenter contact details Johannesburg, kitchen renovation consultation, professional carpenter contact",
+    "contact carpenter Johannesburg, free carpentry quote, kitchen installation quote, built-in wardrobes quote, door fitters near me, TV wall quote, carpenter contact details Gauteng",
   robots: "index, follow",
+  alternates: { canonical: "https://www.timberstudio.co.za/contact" },
   openGraph: {
-    title: "Contact Johannesburg's #1 Carpenter | Free Quotes 2026",
+    title: "Contact The Timber Studio | Free Quotes Across Gauteng",
     description:
-      "Get free quotes for kitchen renovations, built-in cupboards & custom joinery. 5-star rated carpenter serving Greater Johannesburg.",
+      "Call, WhatsApp or email The Timber Studio for a free quote on kitchens, built-in wardrobes, TV walls, feature walls and doors across Gauteng.",
     url: "https://www.timberstudio.co.za/contact",
     siteName: "The Timber Studio",
     images: [
@@ -43,7 +24,7 @@ export const metadata: Metadata = {
         url: "https://www.timberstudio.co.za/timber-studio-bespoke-joinery-johannesburg.png",
         width: 1200,
         height: 630,
-        alt: "Contact The Timber Studio - Professional Carpenter Johannesburg",
+        alt: "Contact The Timber Studio",
       },
     ],
     locale: "en_ZA",
@@ -51,366 +32,278 @@ export const metadata: Metadata = {
   },
 }
 
+const EMAIL = "info@timberstudio.co.za"
+const mailto =
+  `mailto:${EMAIL}?subject=${encodeURIComponent("Quote request")}&body=` +
+  encodeURIComponent("Hi The Timber Studio,\n\nI'd like a free quote.\n\nName:\nPhone:\nSuburb:\nWhat I need:\n\n(I'll attach photos of the space.)\n")
+const WA =
+  "https://wa.me/27633977498?text=" + encodeURIComponent("Hi The Timber Studio, I'd like a free quote.")
+
+const areas = [
+  "Johannesburg South",
+  "Sandton & Rosebank",
+  "Randburg & Fourways",
+  "Kempton Park & Boksburg",
+  "Pretoria & Centurion",
+  "Midrand & Edenvale",
+  "Roodepoort & Krugersdorp",
+]
+
+const photos = [
+  { src: "/lp/thumbs/timber-studio-kitchen-island-pullout-baskets-open-plan-living.jpg", alt: "Kitchen island with pull-out baskets, installed by The Timber Studio", label: "Kitchens" },
+  { src: "/lp/thumbs/timber-studio-wardrobe-walk-in-wardrobe-hanging-rails-shelves-and-drawers.jpg", alt: "Walk-in wardrobe installed by The Timber Studio", label: "Wardrobes" },
+  { src: "/lp/thumbs/timber-studio-tv-wall-marble-panel-floating-cabinet-portrait.jpg", alt: "TV wall with floating cabinet, installed by The Timber Studio", label: "TV walls" },
+  { src: "/lp/thumbs/timber-studio-door-french-glazed-double-doors-installation.jpg", alt: "French glazed doors installed by The Timber Studio", label: "Doors" },
+]
+
 export default function ContactPage() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-slate-50 to-slate-100 py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center mb-4">
-                <div className="flex text-amber-400 mr-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-current" />
-                  ))}
-                </div>
-                <span className="text-slate-600 font-medium">#1 Rated Carpenter Johannesburg</span>
-              </div>
+      {/* HERO */}
+      <section className="bg-charcoal text-cream">
+        <div className="container mx-auto px-4 py-14 md:py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-4 inline-block rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold sm:text-sm">
+              Free quotes across Gauteng
+            </p>
+            <h1 className="font-serif text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+              Let&rsquo;s talk about the home <span className="text-gold">you&rsquo;ve been picturing.</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-cream/85 sm:text-xl">
+              Maybe it&rsquo;s a kitchen that finally works, a wardrobe where everything has a place, or a door that closes the way it
+              should. Tell us what&rsquo;s on your mind. Call, WhatsApp or email, whichever feels easiest. Your quote is free.
+            </p>
 
-              <h1 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6 leading-tight">
-                Get Your <span className="text-amber-600">Free Quote</span> Today
-              </h1>
-
-              <p className="text-xl text-slate-600 mb-8 leading-relaxed">
-                Ready to transform your space? Contact Johannesburg's most trusted bespoke joinery studio for kitchen
-                renovations, built-in cupboards, and custom timber work. Free consultations and competitive quotes
-                guaranteed.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-slate-700">Free Quotes & Consultations</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-slate-700">5-Star Rated Service</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-slate-700">Licensed & Insured</span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-slate-700">24-Month Warranty</span>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" asChild className="bg-amber-600 hover:bg-amber-700 text-lg px-8">
-                  <a href="tel:+27633977498">
-                    <Phone className="mr-2 w-5 h-5" />
-                    Call: 063 397 7498
-                  </a>
-                </Button>
-                <Button
-                  size="lg"
-                  asChild
-                  variant="outline"
-                  className="text-lg px-8 border-amber-600 text-amber-600 hover:bg-amber-50 bg-transparent"
-                >
-                  <a href="https://wa.me/27633977498" target="_blank" rel="noopener noreferrer">
-                    <MessageSquare className="mr-2 w-5 h-5" />
-                    WhatsApp Quote
-                  </a>
-                </Button>
-              </div>
-            </div>
-
-            <div className="relative">
-              <Image
-                src="/timber-studio-bespoke-joinery-johannesburg.webp"
-                alt="Contact The Timber Studio - Bespoke joinery studio in Johannesburg for kitchen renovations"
-                width={600}
-                height={500}
-                className="rounded-lg shadow-2xl"
-                priority
-              />
-              <div className="absolute -bottom-4 -left-4 bg-white p-4 rounded-lg shadow-lg">
-                <div className="text-2xl font-bold text-slate-800">47+</div>
-                <div className="text-slate-600">Happy Customers</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Methods */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-4">Multiple Ways to Reach Us</h2>
-            <p className="text-xl text-slate-600">Choose the contact method that works best for you</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="text-center hover:shadow-lg transition-shadow border-2 hover:border-amber-200">
-              <CardContent className="p-6">
-                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Phone className="w-8 h-8 text-amber-600" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-2">Call Us</h3>
-                <p className="text-slate-600 mb-4">Speak directly with our team</p>
-                <Button asChild className="w-full bg-amber-600 hover:bg-amber-700">
-                  <a href="tel:+27633977498">063 397 7498</a>
-                </Button>
-                <p className="text-xs text-slate-500 mt-2">Available 7 days a week</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center hover:shadow-lg transition-shadow border-2 hover:border-amber-200">
-              <CardContent className="p-6">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <MessageSquare className="w-8 h-8 text-green-600" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-2">WhatsApp</h3>
-                <p className="text-slate-600 mb-4">Quick quotes & photos</p>
-                <Button asChild className="w-full bg-green-600 hover:bg-green-700">
-                  <a href="https://wa.me/27633977498" target="_blank" rel="noopener noreferrer">
-                    Message Us
-                  </a>
-                </Button>
-                <p className="text-xs text-slate-500 mt-2">Send photos for instant quotes</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center hover:shadow-lg transition-shadow border-2 hover:border-amber-200">
-              <CardContent className="p-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Mail className="w-8 h-8 text-blue-600" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-2">Email</h3>
-                <p className="text-slate-600 mb-4">Detailed project discussions</p>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="w-full border-blue-600 text-blue-600 hover:bg-blue-50 bg-transparent"
-                >
-                  <a href="mailto:info@timberstudio.co.za">Send Email</a>
-                </Button>
-                <p className="text-xs text-slate-500 mt-2">info@timberstudio.co.za</p>
-              </CardContent>
-            </Card>
-
-            <Card className="text-center hover:shadow-lg transition-shadow border-2 hover:border-amber-200">
-              <CardContent className="p-6">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Calendar className="w-8 h-8 text-purple-600" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-2">Book Consultation</h3>
-                <p className="text-slate-600 mb-4">Free on-site visits</p>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="w-full border-purple-600 text-purple-600 hover:bg-purple-50 bg-transparent"
-                >
-                  <a href="tel:+27633977498">Schedule Visit</a>
-                </Button>
-                <p className="text-xs text-slate-500 mt-2">Free consultations available</p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form */}
-      <section className="py-16 bg-slate-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-4">Get Your Free Quote</h2>
-              <p className="text-xl text-slate-600">
-                Tell us about your project and we'll provide a detailed quote within 24 hours
-              </p>
-            </div>
-
-            <Card className="shadow-xl">
-              <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-t-lg">
-                <CardTitle className="text-2xl text-center">Free Project Quote Form</CardTitle>
-              </CardHeader>
-              <CardContent className="p-8">
-                <ContactQuoteForm />
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Indicators */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-slate-800 mb-4">Why Choose The Timber Studio?</h2>
-            <p className="text-xl text-slate-600">Johannesburg's most trusted carpentry specialists</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-8 h-8 text-green-600" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">Licensed & Insured</h3>
-              <p className="text-slate-600">
-                Fully licensed carpentry business with comprehensive insurance coverage for your peace of mind.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Award className="w-8 h-8 text-amber-600" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">5-Star Rated</h3>
-              <p className="text-slate-600">
-                Consistently rated 5 stars by customers across Johannesburg with 47+ completed projects.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-8 h-8 text-blue-600" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">Expert Team</h3>
-              <p className="text-slate-600">
-                Qualified carpenters with years of experience in kitchen renovations and custom installations.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Wrench className="w-8 h-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-2">Quality Guarantee</h3>
-              <p className="text-slate-600">
-                24-month warranty on all workmanship with quality materials and professional installation.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Business Hours & Location */}
-      <section className="py-16 bg-slate-50">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center text-2xl">
-                  <Clock className="w-6 h-6 text-amber-600 mr-3" />
-                  Business Hours
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex justify-between items-center py-2 border-b border-slate-200">
-                  <span className="font-medium text-slate-700">Monday - Friday</span>
-                  <span className="text-slate-600">7:00 AM - 5:00 PM</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-slate-200">
-                  <span className="font-medium text-slate-700">Saturday</span>
-                  <span className="text-slate-600">8:00 AM - 2:00 PM</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-slate-200">
-                  <span className="font-medium text-slate-700">Sunday</span>
-                  <span className="text-slate-600">Emergency calls only</span>
-                </div>
-                <div className="bg-amber-50 p-4 rounded-lg mt-4">
-                  <p className="text-amber-800 font-medium">24/7 Emergency Service Available</p>
-                  <p className="text-amber-700 text-sm">
-                    For urgent carpentry repairs and emergency situations, we're available around the clock.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center text-2xl">
-                  <MapPin className="w-6 h-6 text-amber-600 mr-3" />
-                  Service Areas
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-slate-600 mb-4">
-                  We proudly serve customers throughout the Greater Johannesburg area and surrounding regions:
-                </p>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Johannesburg South</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Sandton & Rosebank</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Randburg & Fourways</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Kempton Park</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Pretoria & Centurion</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Midrand & Edenvale</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Boksburg & Benoni</span>
-                  </div>
-                  <div className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                    <span>Roodepoort</span>
-                  </div>
-                </div>
-                <div className="bg-blue-50 p-4 rounded-lg mt-4">
-                  <p className="text-blue-800 font-medium">Free On-Site Consultations</p>
-                  <p className="text-blue-700 text-sm">
-                    We provide free consultations and quotes throughout our service areas. Travel charges may apply for
-                    areas outside our standard service zone.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-16 bg-gradient-to-r from-amber-600 to-amber-700 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6">Ready to Transform Your Space?</h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            Join 1,000+ satisfied customers who chose The Timber Studio for their kitchen renovations, built-in
-            cupboards, and custom joinery across Johannesburg.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-lg mx-auto">
-            <Button size="lg" asChild className="bg-white text-amber-600 hover:bg-slate-50 text-lg px-8">
-              <a href="tel:+27633977498">
-                <Phone className="mr-2 w-5 h-5" />
-                Call Now: 063 397 7498
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href="tel:+27633977498"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-copper px-7 py-4 text-lg font-bold text-white shadow-lg hover:bg-copper-dark sm:text-xl"
+              >
+                <Phone className="h-6 w-6" aria-hidden="true" />
+                Call 063 397 7498
               </a>
-            </Button>
-            <Button
-              size="lg"
-              asChild
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-amber-600 text-lg px-8 bg-transparent"
-            >
-              <Link href="/portfolio">
-                View Our Work
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Link>
-            </Button>
+              <a
+                href={WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#25D366] px-7 py-4 text-lg font-bold text-[#06310f] shadow-lg hover:bg-[#20bd5a] sm:text-xl"
+              >
+                <WhatsAppIcon className="h-7 w-7" />
+                WhatsApp us
+              </a>
+              <a
+                href={mailto}
+                className="inline-flex items-center justify-center gap-3 rounded-full border-2 border-cream/70 px-7 py-4 text-lg font-bold text-cream hover:bg-white/10 sm:text-xl"
+              >
+                <Mail className="h-6 w-6" aria-hidden="true" />
+                Email us
+              </a>
+            </div>
+            <p className="mt-5 text-base text-cream/80">
+              Or write to us directly at{" "}
+              <a href={mailto} className="font-semibold text-gold underline underline-offset-4 hover:text-cream">
+                {EMAIL}
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* THREE WAYS TO REACH US */}
+      <section className="bg-white py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <h2 className="text-3xl font-bold text-slate-800 lg:text-4xl">Pick the way that feels easiest</h2>
+            <p className="mt-3 text-lg text-slate-600">There&rsquo;s no wrong door. We answer every message personally.</p>
           </div>
 
-          <p className="text-amber-100 text-sm mt-6">
-            Free quotes • Licensed & insured • 24-month warranty • 5-star rated service
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+            <div className="flex flex-col rounded-2xl border-2 border-slate-100 p-7 text-center shadow-sm transition hover:border-amber-300 hover:shadow-lg">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
+                <Phone className="h-8 w-8 text-amber-700" aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-slate-800">Call us</h3>
+              <p className="mt-2 flex-1 text-slate-600">Prefer to talk it through? Speak to our team directly.</p>
+              <a
+                href="tel:+27633977498"
+                className="mt-5 inline-flex items-center justify-center rounded-full bg-amber-600 px-5 py-3.5 text-lg font-bold text-white hover:bg-amber-700"
+              >
+                063 397 7498
+              </a>
+              <p className="mt-2 text-xs text-slate-500">Mon–Fri 7:00–17:00 · Sat 8:00–14:00</p>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border-2 border-slate-100 p-7 text-center shadow-sm transition hover:border-green-300 hover:shadow-lg">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
+                <WhatsAppIcon className="h-8 w-8 text-green-600" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-slate-800">WhatsApp</h3>
+              <p className="mt-2 flex-1 text-slate-600">The easiest way to send photos of your space and get a fast quote.</p>
+              <a
+                href={WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-lg font-bold text-[#06310f] hover:bg-[#20bd5a]"
+              >
+                <WhatsAppIcon className="h-6 w-6" />
+                Message us
+              </a>
+              <p className="mt-2 text-xs text-slate-500">Photos, voice notes and measurements welcome</p>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border-2 border-slate-100 p-7 text-center shadow-sm transition hover:border-slate-400 hover:shadow-lg">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100">
+                <Mail className="h-8 w-8 text-slate-700" aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-slate-800">Email</h3>
+              <p className="mt-2 flex-1 text-slate-600">Prefer to write it all down? Send your plans, photos and measurements and we&rsquo;ll reply personally.</p>
+              <a
+                href={mailto}
+                className="mt-5 inline-flex items-center justify-center gap-2 break-all rounded-full bg-slate-900 px-5 py-3.5 text-base font-bold text-white hover:bg-slate-700 sm:text-lg"
+              >
+                <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
+                {EMAIL}
+              </a>
+              <p className="mt-2 text-xs text-slate-500">Tap to open your email app with a ready-made message</p>
+            </div>
+          </div>
+
+          {/* fastest quote tip */}
+          <div className="mx-auto mt-10 flex max-w-3xl items-start gap-4 rounded-2xl bg-amber-50 p-6 ring-1 ring-amber-200">
+            <Camera className="mt-1 h-7 w-7 shrink-0 text-amber-700" aria-hidden="true" />
+            <div>
+              <h3 className="text-lg font-bold text-slate-800">The fastest way to a quote</h3>
+              <p className="mt-1 text-slate-700">
+                Send us a few photos of the space, rough measurements if you have them, and anything you&rsquo;ve seen and loved. Even a
+                Pinterest link helps. We&rsquo;ll come back with a clear, free quote.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FORM */}
+      <section className="bg-slate-50 py-16" id="quote">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+            <div>
+              <h2 className="text-3xl font-bold text-slate-800 lg:text-4xl">Tell us about your project</h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600">
+                A few details help us come back with a quote that fits. Send it on WhatsApp or by email, whichever you prefer. It takes
+                about a minute.
+              </p>
+
+              <h3 className="mt-8 text-xl font-bold text-slate-800">What happens next</h3>
+              <ol className="mt-4 space-y-5">
+                {[
+                  ["We get back to you personally", "A real person reads every message and replies by call, WhatsApp or email."],
+                  ["You get a clear, free quote", "We talk through what you have in mind, so you know where you stand before committing."],
+                  ["We measure and plan", "If you’re happy, we visit, measure properly and plan the installation around your home."],
+                ].map(([t, d], i) => (
+                  <li key={t} className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-600 text-lg font-bold text-white">{i + 1}</span>
+                    <div>
+                      <p className="font-semibold text-slate-800">{t}</p>
+                      <p className="text-slate-600">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-8 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                <p className="font-semibold text-slate-800">Rather email us directly?</p>
+                <a href={mailto} className="mt-1 inline-flex items-center gap-2 break-all text-lg font-bold text-amber-700 underline underline-offset-4 hover:text-amber-800">
+                  <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  {EMAIL}
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-100 sm:p-8">
+              <h3 className="mb-6 text-2xl font-bold text-slate-800">Get your free quote</h3>
+              <ContactQuoteForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* RECENT WORK */}
+      <section className="bg-white py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <h2 className="text-3xl font-bold text-slate-800 lg:text-4xl">See what we&rsquo;ve built for other homes</h2>
+            <p className="mt-3 text-lg text-slate-600">Real projects from real Gauteng homes.</p>
+          </div>
+          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {photos.map((p) => (
+              <Link key={p.src} href="/portfolio" className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-slate-200">
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-sm font-semibold text-white">{p.label}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/portfolio" className="inline-flex items-center gap-2 text-lg font-semibold text-amber-700 underline-offset-4 hover:underline">
+              See the full portfolio <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* HOURS & AREAS */}
+      <section className="bg-slate-50 py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+            <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-100">
+              <h3 className="flex items-center gap-2 text-xl font-bold text-slate-800">
+                <Clock className="h-5 w-5 text-amber-700" aria-hidden="true" /> When you can reach us
+              </h3>
+              <dl className="mt-4 space-y-2 text-slate-700">
+                <div className="flex justify-between gap-4"><dt className="font-medium">Monday – Friday</dt><dd>7:00 – 17:00</dd></div>
+                <div className="flex justify-between gap-4"><dt className="font-medium">Saturday</dt><dd>8:00 – 14:00</dd></div>
+                <div className="flex justify-between gap-4"><dt className="font-medium">Sunday</dt><dd>Emergency calls only</dd></div>
+              </dl>
+              <p className="mt-4 text-sm text-slate-500">Site visits are by appointment. Email and WhatsApp messages are read every day.</p>
+            </div>
+
+            <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-100">
+              <h3 className="flex items-center gap-2 text-xl font-bold text-slate-800">
+                <MapPin className="h-5 w-5 text-amber-700" aria-hidden="true" /> Where we work
+              </h3>
+              <ul className="mt-4 grid grid-cols-1 gap-1.5 text-slate-700 sm:grid-cols-2">
+                {areas.map((a) => (
+                  <li key={a} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-600" aria-hidden="true" /> {a}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-slate-500">
+                And surrounding areas across Gauteng.{" "}
+                <Link href="/areas" className="font-semibold text-amber-700 underline">See all areas</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-gradient-to-r from-amber-600 to-amber-700 py-16 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="font-serif text-3xl font-bold lg:text-4xl">Your home deserves it done properly</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-lg text-amber-50">One call, one message or one email is all it takes to start.</p>
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <a href="tel:+27633977498" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-xl font-extrabold text-amber-800 shadow-lg hover:bg-amber-50">
+              <Phone className="h-6 w-6" aria-hidden="true" /> 063 397 7498
+            </a>
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-4 text-xl font-bold text-[#06310f] shadow-lg hover:bg-[#20bd5a]">
+              <WhatsAppIcon className="h-7 w-7" /> WhatsApp us
+            </a>
+            <a href={mailto} className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white px-8 py-4 text-xl font-bold hover:bg-white/10">
+              <Mail className="h-6 w-6" aria-hidden="true" /> Email us
+            </a>
+          </div>
+          <p className="mt-5 text-amber-50">
+            <a href={mailto} className="font-semibold underline underline-offset-4">{EMAIL}</a>
           </p>
         </div>
       </section>

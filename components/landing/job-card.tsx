@@ -1,8 +1,8 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { ArrowLeft, Check } from "lucide-react"
-import { whatsappLink } from "@/lib/landing-config"
+import { ArrowLeft, Check, Mail } from "lucide-react"
+import { CONTACT, whatsappLink } from "@/lib/landing-config"
 import { trackLead } from "./track"
 import { WhatsAppIcon } from "./whatsapp-icon"
 
@@ -63,6 +63,7 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
   const [error, setError] = useState("")
   const [ref, setRef] = useState("")
   const [sent, setSent] = useState(false)
+  const [sentVia, setSentVia] = useState<"WhatsApp" | "email">("WhatsApp")
 
   const next = () => setStep((s) => Math.min(s + 1, TOTAL - 1))
   const back = () => {
@@ -82,11 +83,17 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
     next()
   }
 
-  function send(e: FormEvent) {
-    e.preventDefault()
+  // validates, then builds the job card text (shared by WhatsApp and email)
+  function buildJobCard(): { message: string; reference: string } | null {
     const digits = phone.replace(/\D/g, "")
-    if (!name.trim()) return setError("What should we call you?")
-    if (digits.length < 9) return setError("Please add a phone number we can reach you on.")
+    if (!name.trim()) {
+      setError("What should we call you?")
+      return null
+    }
+    if (digits.length < 9) {
+      setError("Please add a phone number we can reach you on.")
+      return null
+    }
     setError("")
 
     const reference = `TS-${Math.floor(1000 + Math.random() * 9000)}`
@@ -103,11 +110,28 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
       `👤 Name: ${name.trim()}`,
       `📞 Phone: ${phone.trim()}`,
       ``,
-      `I'll send photos of the space here. Please send me a free quote. Thank you!`,
+      `I'll send photos of the space. Please send me a free quote. Thank you!`,
     ].join("\n")
+    return { message, reference }
+  }
 
+  function send(e: FormEvent) {
+    e.preventDefault()
+    const card = buildJobCard()
+    if (!card) return
     trackLead("form", page, "job-card")
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer")
+    window.open(whatsappLink(card.message), "_blank", "noopener,noreferrer")
+    setSentVia("WhatsApp")
+    setSent(true)
+  }
+
+  function sendEmail() {
+    const card = buildJobCard()
+    if (!card) return
+    trackLead("form", page, "job-card-email")
+    const plain = card.message.replace(/\*/g, "")
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Job card ${card.reference}: ${job}`)}&body=${encodeURIComponent(plain)}`
+    setSentVia("email")
     setSent(true)
   }
 
@@ -161,9 +185,12 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
             </div>
             <h3 className="mt-4 font-serif text-2xl font-bold">Almost there, {name.trim().split(" ")[0]}!</h3>
             <p className="mt-2 text-charcoal/75">
-              WhatsApp should have opened with your job card <strong>{ref}</strong> ready to go. Just press <strong>send</strong>, then add a few photos of the space so we can quote faster.
+              {sentVia === "WhatsApp" ? "WhatsApp" : "Your email app"} should have opened with your job card <strong>{ref}</strong> ready to go. Just press <strong>send</strong>, then add a few photos of the space so we can quote faster.
             </p>
-            <p className="mt-3 text-sm text-charcoal/60">Didn’t open? Call us on the number above and quote {ref}.</p>
+            <p className="mt-3 text-sm text-charcoal/60">
+              Didn’t open? Call us on <a className="font-semibold underline" href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> or email{" "}
+              <a className="font-semibold underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> and quote {ref}.
+            </p>
             <button type="button" onClick={reset} className="mt-5 text-sm font-semibold text-copper-dark underline underline-offset-4">
               Start another job card
             </button>
@@ -271,6 +298,14 @@ export function JobCard({ page, jobs, areas, haveLabel }: Props) {
                 >
                   <WhatsAppIcon className="h-7 w-7" />
                   Send my job card on WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onClick={sendEmail}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-charcoal/20 bg-white px-6 py-3 text-base font-bold text-charcoal transition hover:border-copper hover:text-copper-dark active:scale-[0.98]"
+                >
+                  <Mail className="h-5 w-5" aria-hidden="true" />
+                  Prefer email? Send it to {CONTACT.email}
                 </button>
                 <p className="text-center text-sm text-charcoal/60">Free quote. No obligation. Takes 30 seconds.</p>
               </form>

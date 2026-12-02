@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Check } from "lucide-react"
+import { Check, Mail } from "lucide-react"
 import { whatsappLink } from "@/lib/landing-config"
 import { trackLead } from "@/components/landing/track"
 import { WhatsAppIcon } from "@/components/landing/whatsapp-icon"
@@ -63,14 +63,21 @@ export function ContactQuoteForm() {
   const [error, setError] = useState("")
   const [sent, setSent] = useState(false)
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault()
-    const digits = phone.replace(/\D/g, "")
-    if (!name.trim()) return setError("Please tell us your name.")
-    if (digits.length < 9) return setError("Please enter a phone number we can reach you on.")
-    setError("")
+  const [via, setVia] = useState<"WhatsApp" | "email">("WhatsApp")
 
-    const lines = [
+  // validates and builds the quote request text (shared by WhatsApp and email)
+  function buildMessage(): string[] | null {
+    const digits = phone.replace(/\D/g, "")
+    if (!name.trim()) {
+      setError("Please tell us your name.")
+      return null
+    }
+    if (digits.length < 9) {
+      setError("Please enter a phone number we can reach you on.")
+      return null
+    }
+    setError("")
+    return [
       "Hi The Timber Studio, I'd like a free quote.",
       "",
       `Name: ${name.trim()}`,
@@ -83,10 +90,27 @@ export function ContactQuoteForm() {
       details.trim() ? `Details: ${details.trim()}` : null,
       "",
       "(Sent from the website contact form)",
-    ].filter((l) => l !== null)
+    ].filter((l): l is string => l !== null)
+  }
 
+  function onSubmit(e: FormEvent) {
+    e.preventDefault()
+    const lines = buildMessage()
+    if (!lines) return
     trackLead("form", "contact", "contact-form")
     window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer")
+    setVia("WhatsApp")
+    setSent(true)
+  }
+
+  function sendByEmail() {
+    const lines = buildMessage()
+    if (!lines) return
+    trackLead("form", "contact", "contact-form-email")
+    window.location.href = `mailto:info@timberstudio.co.za?subject=${encodeURIComponent(
+      `Quote request from ${name.trim()}${service ? `: ${label(SERVICES, service)}` : ""}`,
+    )}&body=${encodeURIComponent(lines.join("\n"))}`
+    setVia("email")
     setSent(true)
   }
 
@@ -98,7 +122,7 @@ export function ContactQuoteForm() {
         </div>
         <h3 className="mt-4 text-2xl font-bold text-slate-800">Almost there, {name.trim().split(" ")[0]}!</h3>
         <p className="mt-2 text-slate-600">
-          WhatsApp should have opened with your quote request ready. Just press <strong>send</strong>, and add a few photos of your space so we can quote faster.
+          {via === "WhatsApp" ? "WhatsApp" : "Your email app"} should have opened with your quote request ready. Just press <strong>send</strong>, and add a few photos of your space so we can quote faster.
         </p>
         <p className="mt-3 text-sm text-slate-500">
           Didn&rsquo;t open? Call <a className="font-semibold underline" href="tel:+27633977498">063 397 7498</a> or email{" "}
@@ -170,13 +194,22 @@ export function ContactQuoteForm() {
 
       {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
 
-      <div className="text-center">
-        <Button type="submit" size="lg" className="bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] text-lg px-10 py-4">
-          <WhatsAppIcon className="mr-2 h-6 w-6" />
-          Send my quote request on WhatsApp
-        </Button>
-        <p className="mt-3 text-sm text-slate-500">
-          Free, no obligation. By sending you agree to our <Link href="/privacy" className="underline">privacy policy</Link>.
+      <div className="space-y-3 text-center">
+        <p className="text-sm font-medium text-slate-600">How would you like to send it?</p>
+        <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row">
+          <Button type="submit" size="lg" className="bg-[#25D366] text-[#06310f] hover:bg-[#20bd5a] text-base sm:text-lg px-8 py-4">
+            <WhatsAppIcon className="mr-2 h-6 w-6" />
+            Send on WhatsApp
+          </Button>
+          <Button type="button" size="lg" onClick={sendByEmail} className="bg-slate-900 text-white hover:bg-slate-700 text-base sm:text-lg px-8 py-4">
+            <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
+            Send by email
+          </Button>
+        </div>
+        <p className="text-sm text-slate-500">
+          Free, no obligation. Prefer to write it yourself? Email{" "}
+          <a className="font-semibold underline" href="mailto:info@timberstudio.co.za">info@timberstudio.co.za</a>. By sending you agree to our{" "}
+          <Link href="/privacy" className="underline">privacy policy</Link>.
         </p>
       </div>
     </form>

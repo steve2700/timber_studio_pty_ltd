@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import { ZoomIn } from "lucide-react"
+import { PhotoLightbox } from "@/components/photo-lightbox"
 
 type Slide = { src: string; alt: string; caption: string }
 
 // Auto-rotating hero photos: soft cross-fade + slow zoom ("Ken Burns" drift).
 // Respects "reduce motion" settings, and visitors can tap the dots to jump.
-export function HeroSlideshow({ slides, intervalMs = 4800 }: { slides: Slide[]; intervalMs?: number }) {
+export function HeroSlideshow({ slides, intervalMs = 4800, page }: { slides: Slide[]; intervalMs?: number; page?: string }) {
   const [index, setIndex] = useState(0)
+  const [viewer, setViewer] = useState<number | null>(null)
   const [reduceMotion, setReduceMotion] = useState(false)
 
   useEffect(() => {
@@ -20,10 +23,10 @@ export function HeroSlideshow({ slides, intervalMs = 4800 }: { slides: Slide[]; 
   }, [])
 
   useEffect(() => {
-    if (reduceMotion || slides.length < 2) return
+    if (reduceMotion || slides.length < 2 || viewer !== null) return
     const id = window.setInterval(() => setIndex((i) => (i + 1) % slides.length), intervalMs)
     return () => window.clearInterval(id)
-  }, [reduceMotion, slides.length, intervalMs])
+  }, [reduceMotion, slides.length, intervalMs, viewer])
 
   return (
     <div
@@ -54,8 +57,19 @@ export function HeroSlideshow({ slides, intervalMs = 4800 }: { slides: Slide[]; 
         )
       })}
 
+      {/* tap anywhere on the photo to view it bigger */}
+      <button
+        type="button"
+        onClick={() => setViewer(index)}
+        aria-label="View this photo bigger"
+        className="absolute inset-0 z-[1] cursor-zoom-in"
+      />
+      <span className="pointer-events-none absolute right-3 top-3 z-[2] flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+        <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" /> Tap to enlarge
+      </span>
+
       {/* caption + dots */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-5 pb-4 pt-16">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-black/75 via-black/30 to-transparent px-5 pb-4 pt-16">
         <p key={index} className="animate-in fade-in slide-in-from-bottom-2 text-sm font-semibold text-white duration-700 sm:text-base">
           {slides[index]?.caption}
         </p>
@@ -72,6 +86,15 @@ export function HeroSlideshow({ slides, intervalMs = 4800 }: { slides: Slide[]; 
           ))}
         </div>
       </div>
+      {viewer !== null && (
+        <PhotoLightbox
+          items={slides.map((x) => ({ src: x.src, alt: x.alt, caption: x.caption }))}
+          index={viewer}
+          onIndexChange={setViewer}
+          onClose={() => setViewer(null)}
+          page={page}
+        />
+      )}
     </div>
   )
 }

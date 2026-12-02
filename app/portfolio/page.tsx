@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { PortfolioInstallations } from "@/components/portfolio-installations"
+import { PortfolioGallery } from "@/components/portfolio-gallery"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -173,66 +173,9 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* Portfolio Grid */}
-      <section className="py-20 bg-slate-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Featured Projects Gallery</h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Browse our portfolio of completed carpentry and stone installation projects across Johannesburg and
-              Gauteng
-            </p>
-          </div>
+      {/* Filterable gallery of real project photos */}
+      <PortfolioGallery />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
-                <div className="relative overflow-hidden">
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <Badge className="bg-amber-600 text-white">{project.category}</Badge>
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <Badge variant="secondary" className="bg-white/90 text-slate-800">
-                      {project.price}
-                    </Badge>
-                  </div>
-                  <div className="absolute bottom-4 left-4">
-                    <Badge variant="outline" className="bg-white/90 text-slate-800 border-slate-300">
-                      <MapPin className="w-3 h-3 mr-1" />
-                      {project.location}
-                    </Badge>
-                  </div>
-                </div>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-slate-800 mb-2">{project.title}</h3>
-                  <p className="text-slate-600 mb-4">{project.description}</p>
-                  <div className="space-y-2 mb-4">
-                    {project.features.map((feature, featureIndex) => (
-                      <div key={featureIndex} className="flex items-center text-sm text-slate-600">
-                        <CheckCircle className="w-4 h-4 text-green-600 mr-2" />
-                        {feature}
-                      </div>
-                    ))}
-                  </div>
-                  <Button asChild className="w-full">
-                    <Link href="/contact">Get Similar Quote</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Real installation photos */}
-      <PortfolioInstallations />
 
       {/* Process Section */}
       <section className="py-20 bg-white">

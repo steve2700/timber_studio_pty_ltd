@@ -257,7 +257,7 @@ export function LandingTemplate({ c }: { c: LandingContent }) {
             </ul>
           </div>
 
-          <JobCard page={page} jobs={c.jobCardJobs} areas={c.areas} />
+          <JobCard page={page} jobs={c.jobCardJobs} areas={c.areas} haveLabel={c.haveLabel} />
         </div>
       </section>
 

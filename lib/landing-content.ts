@@ -33,11 +33,13 @@ export type LandingContent = {
   finalTitle: string
   finalText: string
   jobCardJobs: { emoji: string; label: string }[]
+  haveLabel?: string // first 'where are you at' option in the job card, e.g. "I already have the doors"
   whatsappMessage: string
   areas: string[]
 }
 
 const P = "/lp/timber-studio-"
+const WD = "/lp/timber-studio-wardrobe-"
 
 const AREAS = [
   "Johannesburg",
@@ -60,7 +62,7 @@ export const kitchensPage: LandingContent = {
   metaTitle: "Kitchen & Built-in Cupboard Installation Johannesburg | Free Quote",
   metaDescription:
     "Professional kitchen cupboard and built-in cupboard installation in Johannesburg & Gauteng. See our work, then call 063 397 7498 or WhatsApp for a free quote.",
-  eyebrow: "Kitchen & built-in cupboard installation · Johannesburg & Gauteng",
+  eyebrow: "Kitchen cupboard installers · Built-in cupboards · Johannesburg & Gauteng",
   h1: "The kitchen you keep dreaming about,",
   h1Accent: "expertly installed in your home.",
   sub: "You walk past the same cramped cupboards every morning and quietly think, “one day.” Let’s make this the year it happens. Call or WhatsApp us, and we’ll come back with a free quote.",
@@ -81,9 +83,19 @@ export const kitchensPage: LandingContent = {
       caption: "Built-in wardrobes, floor to ceiling",
     },
     {
+      src: `${WD}walk-in-wardrobe-hanging-rails-shelves-and-drawers.jpg`,
+      alt: "Walk-in wardrobe with hanging rails, shelves and drawers installed in a Gauteng home",
+      caption: "Walk-in wardrobe, fitted to the room",
+    },
+    {
       src: `${P}built-in-shelving-and-desk-with-drawers-1.jpg`,
       alt: "Built-in desk, drawers and shelving installed in a home study",
       caption: "Built-in study desk and shelving",
+    },
+    {
+      src: `${WD}built-in-wardrobe-shelving-hanging-rails-pull-out-racks.jpg`,
+      alt: "Built-in wardrobe with shelving, hanging rails and pull-out racks",
+      caption: "Pull-out racks, built right in",
     },
     {
       src: `${P}kitchen-island-pullout-baskets-closeup.jpg`,
@@ -122,6 +134,23 @@ export const kitchensPage: LandingContent = {
       caption: "Floor-to-ceiling built-in wardrobes",
     },
     {
+      src: `${WD}walk-in-wardrobe-island-drawer-unit-wide.jpg`,
+      alt: "Walk-in wardrobe with a white island drawer unit and hanging space",
+      caption: "Walk-in wardrobe with island drawer unit",
+    },
+    {
+      src: `${WD}pull-out-trouser-racks-walk-in-wardrobe.jpg`,
+      alt: "Black pull-out trouser racks installed in a walk-in wardrobe",
+      caption: "Pull-out trouser racks",
+      tall: true,
+    },
+    {
+      src: `${WD}walk-in-wardrobe-floor-to-ceiling-shelving.jpg`,
+      alt: "Walk-in wardrobe with floor-to-ceiling white shelving",
+      caption: "Floor-to-ceiling shelving",
+      tall: true,
+    },
+    {
       src: `${P}built-in-shelving-and-desk-with-drawers-1.jpg`,
       alt: "Built-in shelving and desk with drawers in a home study",
       caption: "Built-in study desk and shelving",
@@ -139,16 +168,16 @@ export const kitchensPage: LandingContent = {
       tall: true,
     },
   ],
-  offerTitle: "Kitchen cupboard & built-in cupboard installation",
+  offerTitle: "Kitchen cupboard installers & built-in cupboard installation",
   offerSub: "Fitted properly around your space, your routine and your taste.",
   offers: [
     {
-      title: "Kitchen cupboard installation",
+      title: "Kitchen cupboard installation & fitting",
       text: "Fitted kitchens and kitchen renovations done with care: units levelled, aligned and finished, with pull-out baskets and deep drawers working hard for you.",
     },
     {
-      title: "Built-in bedroom cupboard & wardrobe installation",
-      text: "Floor-to-ceiling built-in wardrobes installed around how you actually live, so there’s a place for everything.",
+      title: "Built-in & walk-in wardrobe installation",
+      text: "Floor-to-ceiling and walk-in wardrobes installed around how you actually live: hanging rails, shelving, drawers and pull-out racks, so there’s a place for everything.",
     },
     {
       title: "Home office & study built-in installation",
@@ -180,6 +209,14 @@ export const kitchensPage: LandingContent = {
   midText: "A five-minute call or a few photos on WhatsApp is all it takes to get started.",
   faqs: [
     {
+      q: "Are you kitchen cupboard installers near me?",
+      a: "We install kitchen cupboards and built-in cupboards across Johannesburg and Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Pretoria and Roodepoort. Call 063 397 7498 or WhatsApp us to check that we cover your area.",
+    },
+    {
+      q: "Are you kitchen fitters, or only built-in cupboard installers?",
+      a: "Both. We work as kitchen fitters and built-in cupboard installers: kitchen cupboards, bedroom cupboards, wardrobes and home office or study built-ins.",
+    },
+    {
       q: "How much does kitchen and built-in cupboard installation cost in Johannesburg?",
       a: "Every project is different: the size of the job, the number of units and the finishing all change the price. That’s why we quote each job individually. Call 063 397 7498 or WhatsApp a few photos and we’ll give you a free, no-obligation quote.",
     },
@@ -209,7 +246,7 @@ export const kitchensPage: LandingContent = {
     "Tell us a little about your home and what you’re picturing. We’ll take it from there, and your first quote is free.",
   jobCardJobs: [
     { emoji: "🍳", label: "Kitchen cupboard installation" },
-    { emoji: "🛏️", label: "Built-in bedroom cupboards / wardrobes" },
+    { emoji: "🛏️", label: "Built-in or walk-in wardrobes" },
     { emoji: "💼", label: "Home office / study built-ins" },
     { emoji: "🏠", label: "Kitchen and built-in cupboards" },
   ],
@@ -295,6 +332,12 @@ export const tvWallsPage: LandingContent = {
       alt: "Slatted timber panel detail on fitted cabinetry",
       caption: "Timber slat detail carried through the home",
     },
+    {
+      src: `${WD}walk-in-wardrobe-slatted-timber-wall-entrance.jpg`,
+      alt: "Slatted timber feature wall at the entrance to a walk-in wardrobe",
+      caption: "Slatted timber wall at a wardrobe entrance",
+      tall: true,
+    },
   ],
   offerTitle: "TV wall units, floating cabinets & slatted feature walls",
   offerSub: "Installed around your room, your TV and your style.",
@@ -372,5 +415,215 @@ export const tvWallsPage: LandingContent = {
   ],
   whatsappMessage:
     "Hi The Timber Studio! I found you online and I’m interested in a TV wall / feature wall. Can I send a photo of my wall for a free quote?",
+  areas: AREAS,
+}
+
+const D = "/lp/timber-studio-door-"
+
+export const doorsPage: LandingContent = {
+  slug: "door-fitters-near-me",
+  pageKey: "door-fitters-near-me",
+  metaTitle: "Door Fitters Near Me | Door Installation & Door Hanging Johannesburg",
+  metaDescription:
+    "Professional door fitters in Johannesburg & Gauteng: interior and exterior door installation, door hanging, frames, locks and handles. Call 063 397 7498 or WhatsApp for a free quote.",
+  eyebrow: "Door fitters near me · Door installers · Door hanging · Gauteng",
+  h1: "Tired of doors that stick, scrape and never quite close?",
+  h1Accent: "Get them fitted and hung properly.",
+  sub: "A badly hung door is a small irritation you feel every single day. Our door fitters measure, fit and hang interior and exterior doors, frames, locks and handles, so they swing true and close with a clean, solid click. Call or WhatsApp for a free quote.",
+  heroImages: [
+    {
+      src: `${D}french-glazed-double-doors-installation.jpg`,
+      alt: "French glazed double doors installed on a patio in a Gauteng home",
+      caption: "French glazed double doors, installed",
+    },
+    {
+      src: `${D}stable-door-installation.jpg`,
+      alt: "Timber stable door with stainless steel handle and lock installed",
+      caption: "Stable door, fitted and hung",
+    },
+    {
+      src: `${D}eight-panel-timber-doors-installed.jpg`,
+      alt: "Two eight-panel timber doors installed in painted frames",
+      caption: "Panelled timber doors, hung true",
+    },
+    {
+      src: `${D}oak-door-with-glass-panel-black-handle.jpg`,
+      alt: "Oak interior door with a glass panel and black handle, fitted and hung in a home",
+      caption: "Oak door with glass panel, fitted and hung",
+    },
+    {
+      src: `${D}black-panelled-door-and-frame-brass-handle.jpg`,
+      alt: "Black panelled door and frame with brass handle, professionally installed",
+      caption: "Statement panelled door and frame",
+    },
+  ],
+  trust: ["Free, no-obligation quote", "Door installation across Gauteng", "WhatsApp a photo of your door for a fast quote"],
+  painTitle: "Sound familiar?",
+  pain: [
+    "A door that sticks, scrapes the floor or won’t latch, every single day.",
+    "Gaps, rattles and draughts around a frame that was never fitted properly.",
+    "A lock or handle that wobbles, jams or just doesn’t feel safe.",
+    "New doors sitting in the passage because the installer never pitched up.",
+  ],
+  painClose:
+    "You’re right to want it done properly. A door is something you touch dozens of times a day. It should open smoothly, close softly and feel solid in your hand. That’s exactly what a good door fitter delivers.",
+  galleryTitle: "Our recent door installations",
+  gallerySub: "Real doors in real Gauteng homes, fitted and hung by The Timber Studio.",
+  gallery: [
+    {
+      src: `${D}french-glazed-double-doors-installation.jpg`,
+      alt: "French glazed double doors installed on a patio, Johannesburg",
+      caption: "French glazed double doors",
+      tall: true,
+    },
+    {
+      src: `${D}stable-door-installation.jpg`,
+      alt: "Timber stable door installed with stainless steel handle and lock",
+      caption: "Stable door installation",
+      tall: true,
+    },
+    {
+      src: `${D}eight-panel-timber-doors-installed.jpg`,
+      alt: "Two eight-panel timber doors installed in painted frames",
+      caption: "Eight-panel timber doors, hung and fitted",
+      tall: true,
+    },
+    {
+      src: `${D}panelled-timber-door-with-security-gate-installed.jpg`,
+      alt: "Panelled timber door installed beside a security gate in a brick entrance",
+      caption: "Timber entrance door with security gate",
+      tall: true,
+    },
+    {
+      src: `${D}interior-white-panel-doors-fitted-and-hung.jpg`,
+      alt: "White panel interior doors with black handles, fitted and hung",
+      caption: "White panel interior doors",
+    },
+    {
+      src: `${D}black-panelled-door-white-frame-brass-handle.jpg`,
+      alt: "Black panelled bathroom door with white frame and brass handle",
+      caption: "Black panelled door, white frame",
+      tall: true,
+    },
+    {
+      src: `${D}oak-flush-panel-interior-door-black-handle.jpg`,
+      alt: "Oak flush panel interior door with black lever handle",
+      caption: "Oak panel door, black lever handle",
+      tall: true,
+    },
+    {
+      src: `${D}white-three-panel-interior-door-fitted.jpg`,
+      alt: "White three-panel interior door fitted with black lever handle",
+      caption: "Three-panel interior door",
+      tall: true,
+    },
+    {
+      src: `${D}oak-glazed-door-with-side-panel-fitted.jpg`,
+      alt: "Oak glazed door with side panel and metal handle",
+      caption: "Oak glazed door with side panel",
+    },
+    {
+      src: `${D}exterior-timber-door-installation.jpg`,
+      alt: "Exterior timber door installed in a brick entrance",
+      caption: "Exterior timber door installation",
+      tall: true,
+    },
+    {
+      src: `${D}door-handle-and-lock-fitted-black-lever.jpg`,
+      alt: "Black lever door handle and lock fitted to a white panel door",
+      caption: "Black handle and lock fitted",
+      tall: true,
+    },
+    {
+      src: `${D}black-door-handle-and-deadbolt-fitted.jpg`,
+      alt: "Black door handle and deadbolt fitted to a white door",
+      caption: "Handle and deadbolt fitted",
+      tall: true,
+    },
+    {
+      src: `${D}timber-door-lock-and-handle-installation.jpg`,
+      alt: "Timber door with black handle plate and mortice lock installed",
+      caption: "Mortice lock and handle installation",
+      tall: true,
+    },
+  ],
+  offerTitle: "Door fitters: door installation, door hanging & more",
+  offerSub: "Every door measured, fitted and adjusted properly.",
+  offers: [
+    {
+      title: "Interior door installation & hanging",
+      text: "Internal doors hung true, with even gaps all round, a smooth swing and a clean latch.",
+    },
+    {
+      title: "Door frame installation",
+      text: "New door frames fitted square, plumb and tight to the wall, ready for the door to hang perfectly.",
+    },
+    {
+      title: "Door handles, locks & hinges",
+      text: "Handles, locksets, deadbolts and hinges fitted and adjusted, as part of a door fit or on their own.",
+    },
+    {
+      title: "Exterior, French, stable & sliding doors",
+      text: "Front and back doors, glazed French doors, stable doors, solid timber doors and sliding barn doors fitted and finished neatly.",
+    },
+  ],
+  whoTitle: "You don’t need to work out how. You just need the right who.",
+  whoText:
+    "Measuring the opening, squaring the frame, planing, hinging, fitting the lock: it takes a trained eye and the right tools. Hand it to door installers who do this every day, and take it one simple step at a time.",
+  steps: [
+    { title: "Call or send a photo", text: "Phone us, or WhatsApp a photo of your door or frame. That’s all we need to begin." },
+    { title: "Get your free quote", text: "We come back with a clear quote, so you know where you stand before committing." },
+    { title: "We measure & plan", text: "We check the opening, the frame and the hardware, and plan the fit around your door." },
+    { title: "We fit, hang & finish", text: "Your doors are fitted, hung and adjusted by our team, and tested before we leave." },
+  ],
+  detailsTitle: "A door is judged by the small things",
+  detailsText:
+    "Nobody notices a perfectly hung door. Everybody notices one that sticks. We sweat the details you’ll feel every time you walk through.",
+  details: [
+    { title: "The gap", text: "Even gaps all round, so the door swings free and closes clean." },
+    { title: "The latch", text: "Handles, locks and strike plates aligned so the door catches first time." },
+    { title: "The hinges", text: "Hinges set and adjusted so the door hangs true and never drops or drags." },
+  ],
+  midTitle: "Ready for doors that finally work?",
+  midText: "A five-minute call or a photo of your door on WhatsApp is all it takes to get started.",
+  faqs: [
+    {
+      q: "Are you door fitters near me?",
+      a: "We fit and hang doors across Johannesburg and Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Pretoria and Roodepoort. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+    },
+    {
+      q: "How much does door installation or door hanging cost?",
+      a: "It depends on how many doors you have, whether frames are needed, the type of door and the finishing. That’s why we quote each job individually. Call or WhatsApp a photo of your door for a free, no-obligation quote.",
+    },
+    {
+      q: "Can you fit doors I’ve already bought?",
+      a: "Send us a photo and the door size, and we’ll quote the fitting. Not sure what will suit your home? Tell us your style and we’ll point you in the right direction.",
+    },
+    {
+      q: "Can you fit door handles and locks?",
+      a: "Yes. We fit handles, locksets and deadbolts, either as part of a full door installation or on their own.",
+    },
+    {
+      q: "Do you hang doors in new builds and renovations?",
+      a: "Both. Whether it’s a new build, a renovation or a single door that’s giving you trouble, tell us what you have and we’ll advise.",
+    },
+    {
+      q: "How long does door installation take?",
+      a: "It depends on the number of doors and whether frames are involved. We confirm a realistic timeline when we quote, so you can plan around it.",
+    },
+  ],
+  finalTitle: "Let’s get your doors hanging right",
+  finalText:
+    "Tell us a little about your doors and what you need. We’ll take it from there, and your first quote is free.",
+  jobCardJobs: [
+    { emoji: "🚪", label: "Interior door fitting / hanging" },
+    { emoji: "🖼️", label: "Door frame installation" },
+    { emoji: "🔒", label: "Door handle / lock fitting" },
+    { emoji: "🏡", label: "Front, French or stable door" },
+    { emoji: "🪵", label: "Sliding barn door" },
+  ],
+  haveLabel: "I already have the doors",
+  whatsappMessage:
+    "Hi The Timber Studio! I found you online and I’m looking for door fitters / door installation. Can I send a photo of my door for a free quote?",
   areas: AREAS,
 }

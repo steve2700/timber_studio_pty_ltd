@@ -12,10 +12,10 @@ type Props = {
   page: string
   jobs: Option[]
   areas: string[]
+  haveLabel?: string
 }
 
-const STATUS: Option[] = [
-  { emoji: "📦", label: "I already have the units" },
+const STATUS_REST: Option[] = [
   { emoji: "📐", label: "I have a plan, I need an installer" },
   { emoji: "💭", label: "Still planning, I need advice" },
 ]
@@ -51,7 +51,8 @@ function OptionButton({ o, selected, onPick }: { o: Option; selected: boolean; o
 
 // A tap-friendly "job card" that collects the details an installer needs,
 // then opens WhatsApp with everything already typed. No backend required.
-export function JobCard({ page, jobs, areas }: Props) {
+export function JobCard({ page, jobs, areas, haveLabel }: Props) {
+  const STATUS: Option[] = [{ emoji: "📦", label: haveLabel ?? "I already have the units" }, ...STATUS_REST]
   const [step, setStep] = useState(0)
   const [job, setJob] = useState("")
   const [status, setStatus] = useState("")

@@ -28,6 +28,10 @@ const serviceSlugs = [
   "decking-flooring",
   "drywall-ceilings",
   "door-installation",
+  "door-installation-gallery",
+  "door-handle-lock-installation",
+  "exterior-door-installation",
+  "french-door-installation",
 ]
 
 // Studio Collections - bespoke joinery SEO landing pages

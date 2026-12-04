@@ -88,6 +88,13 @@ const areas = [
   ["Kempton Park", "kempton-park"], ["Boksburg", "boksburg"], ["Edenvale", "edenvale"], ["Krugersdorp", "krugersdorp"],
 ].map(([name, slug]) => ({ name, href: `/areas/${slug}` }))
 
+const doorLinks = [
+  { label: "Doors we've fitted", href: "/door-installation-gallery" },
+  { label: "Handles & locks", href: "/door-handle-lock-installation" },
+  { label: "Front & exterior doors", href: "/exterior-door-installation" },
+  { label: "French & glazed doors", href: "/french-door-installation" },
+]
+
 const related = [
   { label: "Built-in cupboards & wardrobes", href: "/built-in-cupboards" },
   { label: "Kitchen renovations", href: "/kitchen-renovations" },
@@ -311,7 +318,16 @@ export default function DoorInstallationPage() {
               Not listed? <Link href="/areas" className="font-semibold text-copper underline">See all service areas</Link> or just ask.
             </p>
 
-            <h3 className="mt-14 text-center text-2xl font-bold text-charcoal">More from The Timber Studio</h3>
+            <h3 className="mt-14 text-center text-2xl font-bold text-charcoal">More about our door work</h3>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              {doorLinks.map((r) => (
+                <Link key={r.href} href={r.href} className="rounded-full bg-copper px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-copper-dark">
+                  {r.label} →
+                </Link>
+              ))}
+            </div>
+
+            <h3 className="mt-12 text-center text-2xl font-bold text-charcoal">More from The Timber Studio</h3>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               {related.map((r) => (
                 <Link key={r.href} href={r.href} className="rounded-full border border-charcoal/15 bg-white px-5 py-2.5 text-sm font-semibold text-charcoal transition hover:border-copper hover:text-copper">

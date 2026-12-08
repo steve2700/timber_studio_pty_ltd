@@ -627,3 +627,290 @@ export const doorsPage: LandingContent = {
     "Hi The Timber Studio! I found you online and I’m looking for door fitters / door installation. Can I send a photo of my door for a free quote?",
   areas: AREAS,
 }
+
+// ---------------------------------------------------------------------------
+// Campaign 2, ad group 1: kitchen fitters & installers
+// ---------------------------------------------------------------------------
+export const kitchenFittersPage: LandingContent = {
+  slug: "kitchen-fitters-near-me",
+  pageKey: "kitchen-fitters-near-me",
+  metaTitle: "Kitchen Fitters & Installers Near Me | Kitchen Installation Johannesburg",
+  metaDescription:
+    "Kitchen fitters and kitchen cupboard installers across Johannesburg & Gauteng. Units fitted level, aligned and finished. Call 063 397 7498 or WhatsApp for a free quote.",
+  eyebrow: "Kitchen fitters near me · Kitchen installers · Gauteng",
+  h1: "Your kitchen is the heart of your home.",
+  h1Accent: "Get it fitted by people who care about the details.",
+  sub: "A badly fitted kitchen shows every single day: doors that don’t line up, drawers that catch, gaps that collect crumbs. Our kitchen fitters measure, level, align and finish your kitchen cupboards, so it works beautifully and feels like yours. Call or WhatsApp for a free quote.",
+  heroImages: [
+    {
+      src: `${P}kitchen-island-pullout-baskets-open-plan-living.jpg`,
+      alt: "Kitchen island with pull-out baskets fitted in an open-plan home, Johannesburg",
+      caption: "Kitchen island with pull-out baskets",
+    },
+    {
+      src: `${P}fitted-kitchen-cabinets-oven-extractor.jpg`,
+      alt: "Fitted kitchen cabinets with built-in oven and extractor, installed in Gauteng",
+      caption: "Fitted kitchen, installed with care",
+    },
+    {
+      src: `${P}kitchen-island-pullout-baskets-closeup.jpg`,
+      alt: "Kitchen island close-up with pull-out wire baskets and deep drawers",
+      caption: "Pull-out baskets and deep drawers",
+    },
+    {
+      src: `${P}fitted-kitchen-slatted-panel-appliance-alcove.jpg`,
+      alt: "Kitchen appliance alcove with slatted timber panel fitted neatly",
+      caption: "Neat detail around the appliances",
+    },
+  ],
+  trust: ["Free, no-obligation quote", "Kitchen fitters across Gauteng", "WhatsApp a photo of your kitchen for a fast quote"],
+  painTitle: "Does this sound like your kitchen?",
+  pain: [
+    "Doors and drawers that don’t line up, however much you adjust them",
+    "Cupboards that don’t sit level because the walls aren’t straight",
+    "A new kitchen sitting half-fitted while you wait for someone to pitch up",
+    "A beautiful kitchen that deserves better than a rushed install",
+  ],
+  painClose:
+    "You’re right to expect more. A kitchen is where your mornings begin and your family gathers. Fitted properly, it feels effortless to live in, every day.",
+  galleryTitle: "Kitchens we’ve fitted for Gauteng homes",
+  gallerySub: "Real kitchens, real homes. Tap a photo to see it bigger, then tell us you want something like it.",
+  gallery: [
+    {
+      src: `${P}kitchen-island-pullout-baskets-open-plan-living.jpg`,
+      alt: "Kitchen island with pull-out baskets in an open-plan home",
+      caption: "Island with pull-out baskets",
+      tall: true,
+    },
+    {
+      src: `${P}fitted-kitchen-cabinets-oven-extractor.jpg`,
+      alt: "Fitted kitchen cabinets with built-in oven and extractor",
+      caption: "Fitted kitchen with timber slat detail",
+      tall: true,
+    },
+    {
+      src: `${P}kitchen-island-pullout-baskets-closeup.jpg`,
+      alt: "Kitchen island with pull-out wire baskets and white drawers",
+      caption: "Pull-out baskets and deep drawers",
+      tall: true,
+    },
+    {
+      src: `${P}fitted-kitchen-slatted-panel-appliance-alcove.jpg`,
+      alt: "Kitchen appliance alcove with slatted timber panel",
+      caption: "Appliance alcove with slatted panel",
+    },
+  ],
+  offerTitle: "Kitchen fitters: kitchen cupboard installation & fitting",
+  offerSub: "Every unit measured, levelled, aligned and finished.",
+  offers: [
+    {
+      title: "Kitchen cupboard installation",
+      text: "Base and wall units fitted level and tight to the walls, with clean lines and even gaps.",
+    },
+    {
+      title: "Full kitchen fitting & renovation",
+      text: "Out with the old, in with the new: your kitchen fitted from start to finish by one team.",
+    },
+    {
+      title: "Islands, drawers & pull-outs",
+      text: "Pull-out baskets, deep drawers and islands fitted and adjusted so they glide smoothly.",
+    },
+    {
+      title: "Doors, handles & finishing touches",
+      text: "Doors aligned, handles fitted, slatted panels and details finished neatly around appliances.",
+    },
+  ],
+  whoTitle: "You don’t need to work out how. You just need the right who.",
+  whoText:
+    "Levelling units on uneven walls, lining up doors, fitting around appliances: it takes patience and experience. Hand it to kitchen fitters who do this every day, and watch your kitchen come together one step at a time.",
+  steps: [
+    { title: "Call or send photos", text: "Phone us, or WhatsApp photos of your kitchen and your units. That’s the whole first step." },
+    { title: "Get your free quote", text: "A clear quote, so you know where you stand before committing to anything." },
+    { title: "We measure & plan", text: "We visit, check walls, floors and services, and plan the fit around your kitchen." },
+    { title: "We fit & finish", text: "Your kitchen is fitted, aligned and finished by our team, with real progress at every stage." },
+  ],
+  detailsTitle: "A kitchen is judged by the details",
+  detailsText: "You’ll open these doors and drawers thousands of times. Here’s what we obsess over so they feel right every time.",
+  details: [
+    { title: "Level and tight", text: "Units fitted level and snug to the wall, even when the walls aren’t perfectly straight." },
+    { title: "Lined up", text: "Doors and drawers adjusted so every gap and edge lines up." },
+    { title: "Neatly finished", text: "Panels, plinths and details finished cleanly around your appliances." },
+  ],
+  midTitle: "Ready for a kitchen that finally works?",
+  midText: "A five-minute call or a few photos on WhatsApp is all it takes to get started.",
+  faqs: [
+    {
+      q: "Are you kitchen fitters near me?",
+      a: "We fit kitchens across Johannesburg and Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Pretoria and Roodepoort. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+    },
+    {
+      q: "How much does kitchen installation cost?",
+      a: "It depends on the size of the kitchen, the number of units and the finishing. That’s why we quote each job individually. Call or WhatsApp a few photos for a free, no-obligation quote.",
+    },
+    {
+      q: "Can you fit a kitchen I’ve already bought?",
+      a: "Send us photos and the layout or plan, and we’ll quote the fitting. Still deciding? Tell us what you have in mind and we’ll point you in the right direction.",
+    },
+    {
+      q: "Do you fit islands, drawers and pull-out baskets?",
+      a: "Yes. We fit islands, deep drawers and pull-out baskets and adjust them so they open and close smoothly.",
+    },
+    {
+      q: "Do you do full kitchen renovations?",
+      a: "Yes. From a single run of cupboards to a complete kitchen fit-out, tell us what you need and we’ll plan it with you.",
+    },
+    {
+      q: "How long does kitchen installation take?",
+      a: "It depends on the size and complexity of the job. We confirm a realistic timeline when we quote, so you can plan around it.",
+    },
+  ],
+  finalTitle: "Let’s get your kitchen fitted properly",
+  finalText: "Tell us a little about your kitchen and what you’re picturing. We’ll take it from there, and your first quote is free.",
+  jobCardJobs: [
+    { emoji: "🍳", label: "Kitchen cupboard installation" },
+    { emoji: "🔧", label: "Full kitchen fitting / renovation" },
+    { emoji: "🏝️", label: "Island, drawers or pull-outs" },
+    { emoji: "🚪", label: "Replace doors or handles" },
+    { emoji: "✨", label: "Something else" },
+  ],
+  haveLabel: "I already have the kitchen units",
+  whatsappMessage:
+    "Hi The Timber Studio! I found you online and I’m looking for kitchen fitters / kitchen installation. Can I send photos of my kitchen for a free quote?",
+  areas: AREAS,
+}
+
+// ---------------------------------------------------------------------------
+// Campaign 2, ad group 2: built-in cupboards near me
+// ---------------------------------------------------------------------------
+export const builtInPage: LandingContent = {
+  slug: "built-in-cupboards-near-me",
+  pageKey: "built-in-cupboards-near-me",
+  metaTitle: "Built-in Cupboards Near Me | Built-in Wardrobe & Bedroom Cupboard Installers",
+  metaDescription:
+    "Built-in cupboards, built-in wardrobes and bedroom cupboards installed in Johannesburg & Gauteng. Floor-to-ceiling and walk-in storage. Call 063 397 7498 or WhatsApp for a free quote.",
+  eyebrow: "Built-in cupboards near me · Built-in wardrobes · Gauteng",
+  h1: "A home with a place for everything feels calmer.",
+  h1Accent: "Built-in cupboards, installed to fit your room.",
+  sub: "Clothes piled on chairs, a bedroom that never feels finished, awkward corners going to waste. Built-in cupboards turn all of that into calm, organised storage. We install floor-to-ceiling and walk-in wardrobes, bedroom cupboards and study built-ins that fit your room exactly. Call or WhatsApp for a free quote.",
+  heroImages: [
+    {
+      src: `${WD}walk-in-wardrobe-hanging-rails-shelves-and-drawers.jpg`,
+      alt: "Built-in walk-in wardrobe with hanging rails, shelves and drawers installed in Gauteng",
+      caption: "Walk-in wardrobe, fitted to the room",
+    },
+    {
+      src: `${WD}built-in-wardrobe-shelving-hanging-rails-pull-out-racks.jpg`,
+      alt: "Built-in wardrobe with shelving, hanging rails and pull-out racks",
+      caption: "Shelving, rails and pull-out racks",
+    },
+    {
+      src: `${WD}walk-in-wardrobe-floor-to-ceiling-shelving.jpg`,
+      alt: "Floor-to-ceiling white shelving in a walk-in wardrobe",
+      caption: "Floor-to-ceiling shelving",
+    },
+    {
+      src: `${WD}walk-in-wardrobe-island-unit-and-hanging-space.jpg`,
+      alt: "Walk-in wardrobe with island unit and hanging space",
+      caption: "Island unit and hanging space",
+    },
+    {
+      src: `${P}built-in-wood-grain-wardrobes-finished.jpg`,
+      alt: "Floor-to-ceiling built-in wood-grain wardrobes in a bedroom",
+      caption: "Floor-to-ceiling bedroom wardrobes",
+    },
+    {
+      src: `${P}built-in-shelving-and-desk-with-drawers-1.jpg`,
+      alt: "Built-in desk, drawers and shelving installed in a home study",
+      caption: "Built-in study desk and shelving",
+    },
+  ],
+  trust: ["Free, no-obligation quote", "Built-in cupboard installers across Gauteng", "WhatsApp a photo of your room for a fast quote"],
+  painTitle: "Is your storage letting you down?",
+  pain: [
+    "Clothes stacked on chairs because nothing has a proper home",
+    "A bedroom crowded with freestanding furniture that never quite fits",
+    "Awkward corners and alcoves going completely to waste",
+    "A wardrobe that sticks, sags or just doesn’t suit the room",
+  ],
+  painClose:
+    "You’re right to want more from your space. When everything has a place, mornings are calmer, rooms feel bigger, and your home finally feels organised.",
+  galleryTitle: "Built-in cupboards we’ve installed",
+  gallerySub: "Real wardrobes and storage in real Gauteng homes. Tap a photo to see it bigger, then tell us you want something like it.",
+  gallery: [
+    { src: `${WD}walk-in-wardrobe-hanging-rails-shelves-and-drawers.jpg`, alt: "Walk-in wardrobe with hanging rails, shelves and drawers", caption: "Hanging rails, shelves and drawers", tall: true },
+    { src: `${P}built-in-wood-grain-wardrobes-finished.jpg`, alt: "Floor-to-ceiling built-in wood-grain wardrobes", caption: "Floor-to-ceiling wardrobes" },
+    { src: `${WD}pull-out-trouser-racks-walk-in-wardrobe.jpg`, alt: "Black pull-out trouser racks in a walk-in wardrobe", caption: "Pull-out trouser racks", tall: true },
+    { src: `${WD}walk-in-wardrobe-island-drawer-unit-wide.jpg`, alt: "Walk-in wardrobe with island drawer unit", caption: "Island drawer unit" },
+    { src: `${WD}walk-in-wardrobe-floor-to-ceiling-shelving.jpg`, alt: "Walk-in wardrobe with floor-to-ceiling shelving", caption: "Floor-to-ceiling shelving", tall: true },
+    { src: `${WD}built-in-wardrobe-shelving-hanging-rails-pull-out-racks.jpg`, alt: "Built-in wardrobe with shelving, rails and pull-out racks", caption: "Shelving, rails and pull-out racks", tall: true },
+    { src: `${WD}walk-in-wardrobe-slatted-timber-wall-entrance.jpg`, alt: "Walk-in wardrobe entrance with slatted timber wall", caption: "Slatted timber wall at the entrance", tall: true },
+    { src: `${WD}walk-in-wardrobe-island-unit-and-hanging-space.jpg`, alt: "Walk-in wardrobe island unit and hanging space", caption: "Island unit and hanging space", tall: true },
+    { src: `${P}built-in-shelving-and-desk-with-drawers-1.jpg`, alt: "Built-in desk and shelving in a home study", caption: "Built-in study desk and shelving", tall: true },
+    { src: `${P}hallway-to-built-in-study-nook.jpg`, alt: "Hallway leading to a built-in study nook", caption: "A study nook tucked into the hallway", tall: true },
+  ],
+  offerTitle: "Built-in cupboard installers: wardrobes, bedroom cupboards & storage",
+  offerSub: "Installed around your room, your clothes and the way you live.",
+  offers: [
+    { title: "Built-in bedroom cupboards", text: "Floor-to-ceiling cupboards installed wall to wall, so no space is wasted and everything has a home." },
+    { title: "Walk-in wardrobes", text: "Hanging rails, shelving, drawers and island units, installed to turn a spare room into a dressing room." },
+    { title: "Pull-out racks, drawers & shelving", text: "Pull-out trouser racks, drawers and adjustable shelves, fitted so they glide and hold up." },
+    { title: "Study & home office built-ins", text: "Built-in desks, shelving and drawers that turn a spare corner into a calm place to work." },
+  ],
+  whoTitle: "You don’t need to work out how. You just need the right who.",
+  whoText:
+    "Measuring walls that aren’t square, planning around windows and doors, fitting rails and racks so they last: it takes experience. Hand it to built-in cupboard installers who do this every day, and take it one simple step at a time.",
+  steps: [
+    { title: "Call or send photos", text: "Phone us, or WhatsApp photos of the room and rough measurements. That’s all we need to begin." },
+    { title: "Get your free quote", text: "A clear quote, so you know where you stand before you commit." },
+    { title: "We measure & plan", text: "We visit, measure properly and plan the layout around your room and your clothes." },
+    { title: "We install & finish", text: "Your cupboards are installed, adjusted and finished by our team, with real progress at every stage." },
+  ],
+  detailsTitle: "Good storage is in the details",
+  detailsText: "You use your cupboards every single day. Here’s what we sweat so they feel right every time.",
+  details: [
+    { title: "Fitted to the room", text: "Measured on site, so cupboards sit tight to the walls and ceiling with no awkward gaps." },
+    { title: "Smooth and solid", text: "Rails, racks and drawers set and adjusted so they glide and carry the load." },
+    { title: "Neat and finished", text: "Clean edges, even gaps and tidy finishing, so it looks built-in, not bolted on." },
+  ],
+  midTitle: "Ready for storage that finally works?",
+  midText: "A five-minute call or a few photos on WhatsApp is all it takes to get started.",
+  faqs: [
+    {
+      q: "Are you built-in cupboard installers near me?",
+      a: "We install built-in cupboards and wardrobes across Johannesburg and Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Pretoria and Roodepoort. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+    },
+    {
+      q: "How much do built-in cupboards cost?",
+      a: "It depends on the size of the space, the layout and the finishing. That’s why we quote each job individually. Send photos for a free, no-obligation quote.",
+    },
+    {
+      q: "Can you install walk-in wardrobes?",
+      a: "Yes. We install walk-in wardrobes with hanging rails, shelving, drawers and island units, planned around your room.",
+    },
+    {
+      q: "Do you fit pull-out racks and drawers?",
+      a: "Yes. We fit pull-out trouser racks, drawers and shelving, and adjust them so they glide smoothly.",
+    },
+    {
+      q: "Do I need exact measurements to get a quote?",
+      a: "No. Photos and rough sizes are enough for a first quote. We measure properly on site before anything is installed.",
+    },
+    {
+      q: "Can you install cupboards I’ve already bought?",
+      a: "Send us photos and the layout or plan, and we’ll quote the installation. Still deciding? Tell us what you have in mind and we’ll point you in the right direction.",
+    },
+  ],
+  finalTitle: "Let’s give everything a place",
+  finalText: "Tell us a little about your room and what you’re picturing. We’ll take it from there, and your first quote is free.",
+  jobCardJobs: [
+    { emoji: "🛏️", label: "Built-in bedroom cupboards" },
+    { emoji: "🚶", label: "Walk-in wardrobe" },
+    { emoji: "🗄️", label: "Pull-out racks, drawers & shelving" },
+    { emoji: "💼", label: "Study / home office built-ins" },
+    { emoji: "✨", label: "Something else" },
+  ],
+  haveLabel: "I already have the cupboards",
+  whatsappMessage:
+    "Hi The Timber Studio! I found you online and I’m looking for built-in cupboards / wardrobes. Can I send photos of my room for a free quote?",
+  areas: AREAS,
+}

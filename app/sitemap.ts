@@ -32,6 +32,8 @@ const serviceSlugs = [
   "door-handle-lock-installation",
   "exterior-door-installation",
   "french-door-installation",
+  "walk-in-wardrobe-installation",
+  "kitchen-and-cupboard-gallery",
 ]
 
 // Studio Collections - bespoke joinery SEO landing pages

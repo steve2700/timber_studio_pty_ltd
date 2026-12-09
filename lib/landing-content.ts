@@ -636,11 +636,11 @@ export const kitchenFittersPage: LandingContent = {
   pageKey: "kitchen-fitters-near-me",
   metaTitle: "Kitchen Fitters & Installers Near Me | Kitchen Installation Johannesburg",
   metaDescription:
-    "Kitchen fitters and kitchen cupboard installers across Johannesburg & Gauteng. Units fitted level, aligned and finished. Call 063 397 7498 or WhatsApp for a free quote.",
+    "Kitchen fitters and installers across Johannesburg, Pretoria & Gauteng: kitchen cupboard and cabinet installation, fitted level and finished. Call 063 397 7498 or WhatsApp for a free quote.",
   eyebrow: "Kitchen fitters near me · Kitchen installers · Gauteng",
   h1: "Your kitchen is the heart of your home.",
   h1Accent: "Get it fitted by people who care about the details.",
-  sub: "A badly fitted kitchen shows every single day: doors that don’t line up, drawers that catch, gaps that collect crumbs. Our kitchen fitters measure, level, align and finish your kitchen cupboards, so it works beautifully and feels like yours. Call or WhatsApp for a free quote.",
+  sub: "A badly fitted kitchen shows every single day: doors that don’t line up, drawers that catch, gaps that collect crumbs. Our kitchen fitters and kitchen installers measure, level, align and finish your kitchen cupboards and cabinets, so it works beautifully and feels like yours. Call or WhatsApp for a free quote.",
   heroImages: [
     {
       src: `${P}kitchen-island-pullout-baskets-open-plan-living.jpg`,
@@ -673,7 +673,7 @@ export const kitchenFittersPage: LandingContent = {
   ],
   painClose:
     "You’re right to expect more. A kitchen is where your mornings begin and your family gathers. Fitted properly, it feels effortless to live in, every day.",
-  galleryTitle: "Kitchens we’ve fitted for Gauteng homes",
+  galleryTitle: "Kitchens we’ve fitted and installed for Gauteng homes",
   gallerySub: "Real kitchens, real homes. Tap a photo to see it bigger, then tell us you want something like it.",
   gallery: [
     {
@@ -700,16 +700,16 @@ export const kitchenFittersPage: LandingContent = {
       caption: "Appliance alcove with slatted panel",
     },
   ],
-  offerTitle: "Kitchen fitters: kitchen cupboard installation & fitting",
-  offerSub: "Every unit measured, levelled, aligned and finished.",
+  offerTitle: "Kitchen fitters & installers: kitchen cupboard and cabinet installation",
+  offerSub: "Kitchen cupboard installation and kitchen cabinets installation, with every unit measured, levelled, aligned and finished.",
   offers: [
     {
-      title: "Kitchen cupboard installation",
-      text: "Base and wall units fitted level and tight to the walls, with clean lines and even gaps.",
+      title: "Kitchen cupboard & cabinet installation",
+      text: "Fitting kitchen cabinets and cupboards: base and wall units installed level and tight to the walls, with clean lines and even gaps.",
     },
     {
-      title: "Full kitchen fitting & renovation",
-      text: "Out with the old, in with the new: your kitchen fitted from start to finish by one team.",
+      title: "Full kitchen fitting & installation",
+      text: "Out with the old, in with the new: your kitchen fitted and installed from start to finish by one team, in Johannesburg, Pretoria and across Gauteng.",
     },
     {
       title: "Islands, drawers & pull-outs",
@@ -722,7 +722,7 @@ export const kitchenFittersPage: LandingContent = {
   ],
   whoTitle: "You don’t need to work out how. You just need the right who.",
   whoText:
-    "Levelling units on uneven walls, lining up doors, fitting around appliances: it takes patience and experience. Hand it to kitchen fitters who do this every day, and watch your kitchen come together one step at a time.",
+    "Levelling units on uneven walls, lining up doors, fitting around appliances: it takes patience and experience. Hand it to kitchen fitters and kitchen installers who do this every day, and watch your kitchen come together one step at a time.",
   steps: [
     { title: "Call or send photos", text: "Phone us, or WhatsApp photos of your kitchen and your units. That’s the whole first step." },
     { title: "Get your free quote", text: "A clear quote, so you know where you stand before committing to anything." },
@@ -740,8 +740,12 @@ export const kitchenFittersPage: LandingContent = {
   midText: "A five-minute call or a few photos on WhatsApp is all it takes to get started.",
   faqs: [
     {
-      q: "Are you kitchen fitters near me?",
-      a: "We fit kitchens across Johannesburg and Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Pretoria and Roodepoort. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+      q: "Are you kitchen fitters or kitchen installers near me?",
+      a: "Both. If you’re searching for kitchen installers near me, we fit and install kitchens across Johannesburg, Pretoria and greater Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion and Roodepoort. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+    },
+    {
+      q: "Do you do kitchen cupboard and cabinet installation?",
+      a: "Yes. Whether you call them kitchen cupboards, kitchen cabinets or kitchen units, kitchen cabinet installation is what we do every day. Our kitchen cupboard fitters handle the whole job: fitting kitchen cabinets level, aligned and finished, with doors, drawers and handles adjusted.",
     },
     {
       q: "How much does kitchen installation cost?",

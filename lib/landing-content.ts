@@ -791,11 +791,11 @@ export const builtInPage: LandingContent = {
   pageKey: "built-in-cupboards-near-me",
   metaTitle: "Built-in Cupboards Near Me | Built-in Wardrobe & Bedroom Cupboard Installers",
   metaDescription:
-    "Built-in cupboards, built-in wardrobes and bedroom cupboards installed in Johannesburg & Gauteng. Floor-to-ceiling and walk-in storage. Call 063 397 7498 or WhatsApp for a free quote.",
-  eyebrow: "Built-in cupboards near me · Built-in wardrobes · Gauteng",
+    "Built-in cupboards and built-in wardrobes near you: custom, fitted bedroom cupboards and walk-in wardrobes installed in Johannesburg, Pretoria & Gauteng. Call 063 397 7498 or WhatsApp for a free quote.",
+  eyebrow: "Built-in cupboards near me · Built-in wardrobes · Cupboard installers · Gauteng",
   h1: "A home with a place for everything feels calmer.",
   h1Accent: "Built-in cupboards, installed to fit your room.",
-  sub: "Clothes piled on chairs, a bedroom that never feels finished, awkward corners going to waste. Built-in cupboards turn all of that into calm, organised storage. We install floor-to-ceiling and walk-in wardrobes, bedroom cupboards and study built-ins that fit your room exactly. Call or WhatsApp for a free quote.",
+  sub: "Clothes piled on chairs, a bedroom that never feels finished, awkward corners going to waste. Built-in cupboards turn all of that into calm, organised storage. Our cupboard installers fit custom built-in cupboards, fitted wardrobes, walk-in wardrobes and study built-ins that match your room exactly. Call or WhatsApp for a free quote.",
   heroImages: [
     {
       src: `${WD}walk-in-wardrobe-hanging-rails-shelves-and-drawers.jpg`,
@@ -838,7 +838,7 @@ export const builtInPage: LandingContent = {
   ],
   painClose:
     "You’re right to want more from your space. When everything has a place, mornings are calmer, rooms feel bigger, and your home finally feels organised.",
-  galleryTitle: "Built-in cupboards we’ve installed",
+  galleryTitle: "Built-in cupboards and wardrobes we’ve installed",
   gallerySub: "Real wardrobes and storage in real Gauteng homes. Tap a photo to see it bigger, then tell us you want something like it.",
   gallery: [
     { src: `${WD}walk-in-wardrobe-hanging-rails-shelves-and-drawers.jpg`, alt: "Walk-in wardrobe with hanging rails, shelves and drawers", caption: "Hanging rails, shelves and drawers", tall: true },
@@ -852,17 +852,17 @@ export const builtInPage: LandingContent = {
     { src: `${P}built-in-shelving-and-desk-with-drawers-1.jpg`, alt: "Built-in desk and shelving in a home study", caption: "Built-in study desk and shelving", tall: true },
     { src: `${P}hallway-to-built-in-study-nook.jpg`, alt: "Hallway leading to a built-in study nook", caption: "A study nook tucked into the hallway", tall: true },
   ],
-  offerTitle: "Built-in cupboard installers: wardrobes, bedroom cupboards & storage",
+  offerTitle: "Cupboard installers: built-in cupboard, built-in wardrobe & bedroom cupboard installation",
   offerSub: "Installed around your room, your clothes and the way you live.",
   offers: [
-    { title: "Built-in bedroom cupboards", text: "Floor-to-ceiling cupboards installed wall to wall, so no space is wasted and everything has a home." },
-    { title: "Walk-in wardrobes", text: "Hanging rails, shelving, drawers and island units, installed to turn a spare room into a dressing room." },
+    { title: "Built-in bedroom cupboards & fitted wardrobes", text: "Custom built-in cupboard installation, wall to wall and floor to ceiling, so no space is wasted and everything has a home." },
+    { title: "Walk-in wardrobes & wardrobe installation", text: "Built-in wardrobe installation with hanging rails, shelving, drawers and island units, to turn a spare room into a dressing room." },
     { title: "Pull-out racks, drawers & shelving", text: "Pull-out trouser racks, drawers and adjustable shelves, fitted so they glide and hold up." },
     { title: "Study & home office built-ins", text: "Built-in desks, shelving and drawers that turn a spare corner into a calm place to work." },
   ],
   whoTitle: "You don’t need to work out how. You just need the right who.",
   whoText:
-    "Measuring walls that aren’t square, planning around windows and doors, fitting rails and racks so they last: it takes experience. Hand it to built-in cupboard installers who do this every day, and take it one simple step at a time.",
+    "Measuring walls that aren’t square, planning around windows and doors, fitting rails and racks so they last: it takes experience. Hand it to cupboard installers who do built-in cupboard and wardrobe installation every day, and take it one simple step at a time.",
   steps: [
     { title: "Call or send photos", text: "Phone us, or WhatsApp photos of the room and rough measurements. That’s all we need to begin." },
     { title: "Get your free quote", text: "A clear quote, so you know where you stand before you commit." },
@@ -881,7 +881,19 @@ export const builtInPage: LandingContent = {
   faqs: [
     {
       q: "Are you built-in cupboard installers near me?",
-      a: "We install built-in cupboards and wardrobes across Johannesburg and Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Pretoria and Roodepoort. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+      a: "Yes. We install built-in cupboards and built-in wardrobes across Johannesburg, Pretoria and greater Gauteng, including Sandton, Randburg, Fourways, Midrand, Centurion, Roodepoort and Alberton. Call 063 397 7498 or WhatsApp us to confirm that we cover your area.",
+    },
+    {
+      q: "Do you do built-in wardrobe installation and fitted wardrobes?",
+      a: "Yes. Built-in wardrobe installation is what we do every day: fitted wardrobes for bedrooms, walk-in wardrobes, hanging rails, shelving and drawers, all measured on site and fitted to your room.",
+    },
+    {
+      q: "Can you install custom built-in cupboards or bespoke wardrobes?",
+      a: "Yes. Tell us the look you have in mind and we’ll plan and install custom built-in cupboards or bespoke wardrobes around your room, your clothes and your budget.",
+    },
+    {
+      q: "Do you do cupboard installation in Johannesburg and Pretoria?",
+      a: "Yes. Our cupboard installation service covers Johannesburg, Pretoria and the wider Gauteng area. Send photos on WhatsApp and we’ll give you a free quote.",
     },
     {
       q: "How much do built-in cupboards cost?",

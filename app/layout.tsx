@@ -13,6 +13,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { Suspense } from "react"
 import { ChromeGate } from "@/components/landing/chrome-gate"
+import { TrackLeads } from "@/components/track-leads"
 import { MobileContactBar } from "@/components/mobile-contact-bar"
 
 const manrope = Manrope({
@@ -111,15 +112,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Confirm this is your real GA4 measurement ID before relying on the data */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6B51FH166"></script>
+        {/* Google Analytics: The Timber Studio */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-NT4ZWZKZCJ"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-H6B51FH166');
+              gtag('config', 'G-NT4ZWZKZCJ');
             `,
           }}
         />
@@ -183,6 +184,7 @@ export default function RootLayout({
               </div>
               <ChromeGate>
                 <FloatingWhatsApp />
+                <TrackLeads />
                 <AIChatWidget />
               </ChromeGate>
               <GoogleBusinessSchema

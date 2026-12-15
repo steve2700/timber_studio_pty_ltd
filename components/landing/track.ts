@@ -19,7 +19,10 @@ export function trackLead(kind: Kind, page: string, location: string) {
       page,
       location,
     })
-    if (kind === "form") window.gtag("event", "generate_lead", { page })
+    if (kind === "form") {
+      window.gtag("event", "generate_lead", { page })
+      window.gtag("event", "quote_click", { page_path: window.location.pathname })
+    }
     const sendTo = ADS_CONVERSIONS[kind]
     if (sendTo) window.gtag("event", "conversion", { send_to: sendTo })
   } catch {

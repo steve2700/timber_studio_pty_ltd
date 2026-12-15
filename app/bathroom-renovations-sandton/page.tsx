@@ -22,18 +22,18 @@ import {
 export const metadata: Metadata = {
   title: "Bathroom Renovations Sandton 2026 | Luxury Bathroom Design & Installation | Free Quote",
   description:
-    "★★★★★ Premium bathroom renovations in Sandton. Complete design, waterproofing, tiling, plumbing, vanities and luxury finishes for homes in Sandton, Bryanston, Hyde Park and Morningside. Call 067 601 4490.",
+    "★★★★★ Premium bathroom renovations in Sandton. Complete design, waterproofing, tiling, plumbing, vanities and luxury finishes for homes in Sandton, Bryanston, Hyde Park and Morningside. Call 063 397 7498.",
   keywords:
     "bathroom renovations Sandton, bathroom renovation Sandton, luxury bathroom Sandton, bathroom makeover Sandton, bathroom design Sandton, bathroom installers Sandton, bathroom tiling Sandton, bathroom plumbing Sandton, ensuite renovation Sandton, Sandton bathroom contractor",
   alternates: {
-    canonical: "https://granitecarpentry.co.za/bathroom-renovations-sandton",
+    canonical: "https://www.timberstudio.co.za/bathroom-renovations-sandton",
   },
   openGraph: {
     title: "Bathroom Renovations Sandton 2026 | Luxury Design & Installation",
     description:
       "Premium bathroom renovations for Sandton homes, apartments and luxury properties. Design, waterproofing, tiling, plumbing and finishing.",
-    url: "https://granitecarpentry.co.za/bathroom-renovations-sandton",
-    siteName: "Granite Carpentry",
+    url: "https://www.timberstudio.co.za/bathroom-renovations-sandton",
+    siteName: "The Timber Studio",
     locale: "en_ZA",
     type: "website",
   },
@@ -44,23 +44,23 @@ const schemaMarkup = {
   "@graph": [
     {
       "@type": "LocalBusiness",
-      "@id": "https://granitecarpentry.co.za/#bathroom-renovations-sandton",
-      name: "Granite Carpentry - Bathroom Renovations Sandton",
-      url: "https://granitecarpentry.co.za/bathroom-renovations-sandton",
-      telephone: "+27676014490",
+      "@id": "https://www.timberstudio.co.za/#bathroom-renovations-sandton",
+      name: "The Timber Studio - Bathroom Renovations Sandton",
+      url: "https://www.timberstudio.co.za/bathroom-renovations-sandton",
+      telephone: "+27633977498",
       areaServed: ["Sandton", "Bryanston", "Hyde Park", "Morningside", "Rivonia", "Rosebank"],
       priceRange: "R45000-R250000+",
       serviceType: "Bathroom Renovations",
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://granitecarpentry.co.za/#breadcrumb-bathroom-renovations-sandton",
+      "@id": "https://www.timberstudio.co.za/#breadcrumb-bathroom-renovations-sandton",
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://granitecarpentry.co.za",
+          item: "https://www.timberstudio.co.za",
         },
         {
           "@type": "ListItem",
@@ -190,9 +190,9 @@ export default function BathroomRenovationsSandtonPage() {
                   variant="outline"
                   className="border-white/20 bg-transparent text-white hover:bg-white hover:text-slate-950"
                 >
-                  <a href="tel:+27676014490">
+                  <a href="tel:+27633977498">
                     <Phone className="mr-2 h-5 w-5" />
-                    Call 067 601 4490
+                    Call 063 397 7498
                   </a>
                 </Button>
               </div>
@@ -384,9 +384,9 @@ export default function BathroomRenovationsSandtonPage() {
               variant="outline"
               className="border-white/20 bg-transparent text-white hover:bg-white hover:text-slate-950"
             >
-              <a href="tel:+27676014490">
+              <a href="tel:+27633977498">
                 <Phone className="mr-2 h-5 w-5" />
-                067 601 4490
+                063 397 7498
               </a>
             </Button>
           </div>

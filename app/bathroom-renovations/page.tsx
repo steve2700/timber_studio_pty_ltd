@@ -278,8 +278,8 @@ export default function BathroomRenovationsPage() {
               Complete Bathroom Renovations in Johannesburg
             </h1>
             <p className="text-xl text-slate-300 mb-8 text-balance max-w-3xl mx-auto">
-              Transform your outdated bathroom into a stunning sanctuary with expert bathroom renovations from Granite
-              Carpentry. Professional design, quality materials, and expert craftsmanship.
+              Transform your outdated bathroom into a stunning sanctuary with expert bathroom renovations from The Timber
+              Studio. Professional design, quality materials, and expert craftsmanship.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button size="lg" asChild className="bg-amber-500 hover:bg-amber-600 text-white">
@@ -309,8 +309,8 @@ export default function BathroomRenovationsPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <p className="text-lg text-slate-700 leading-relaxed mb-6">
-              Transform your outdated bathroom into a stunning sanctuary with expert bathroom renovations from Granite
-              Carpentry. As Johannesburg's trusted bathroom renovation specialists, we deliver complete bathroom
+              Transform your outdated bathroom into a stunning sanctuary with expert bathroom renovations from The Timber
+              Studio. As Johannesburg's trusted bathroom renovation specialists, we deliver complete bathroom
               makeovers that combine beautiful design, quality materials, and expert craftsmanship. Whether you're
               updating a small guest bathroom in Sandton, creating a luxury ensuite in Pretoria, or modernizing a family
               bathroom in Centurion, our experienced team handles every aspect of your renovation from design to
